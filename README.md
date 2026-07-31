@@ -31,7 +31,7 @@ Desktop-specific capabilities include:
 
 ## Server Compatibility
 
-Cirque Desktop works with standard Navidrome for the core Subsonic music-client experience. Some newer areas are only visible when the connected server advertises the required optional or experimental endpoints.
+Cirque Desktop works with standard Navidrome for the core Subsonic music-client experience. Some newer areas are only visible when the connected server advertises the required experimental endpoints.
 
 ### Works With Standard Navidrome
 
@@ -46,27 +46,32 @@ Cirque Desktop works with standard Navidrome for the core Subsonic music-client 
 
 ### Requires Navidrome Experimental Or Companion Plugins
 
-These features are optional. Cirque Desktop probes the server and hides unsupported sections rather than showing broken screens.
+These features are optional. Cirque Desktop probes the server and hides unsupported sections rather than breaking against a standard Navidrome server. If a feature is not supported by the connected server, Cirque Desktop hides that section rather than showing a broken screen.
+
+Important: not every experimental feature is available in every navidrome-experimental build. The `stable` tag is the safer checkpoint. The `develop` tag is where newer work appears first.
 
 | Feature | Server channel | What Cirque Desktop uses it for |
 | --- | --- | --- |
-| Podcast support | supported Navidrome experimental builds | Podcasts section, channel browsing, episode playback, and desktop-side podcast integration. |
-| Physical folder browsing | supported Navidrome experimental builds | Folder roots, folder browsing, visible-track playback, and ZIP download flows. |
-| Enhanced scrobble attribution | newer Navidrome experimental builds | `nd_source`, playback origin, and playback-mode attribution for desktop playback and richer Pulse breakdowns. |
-| Pulse insights | Navidrome with plugin support plus the Pulse plugin | Weekly, monthly, and yearly listening recap cards and story surfaces. |
-| AI Tags / My Tags | newer Navidrome experimental builds | Library dashboards and tag-based browsing for AI/server-enriched tags and user tags. |
-| Skip / auto-pass disliked songs | newer Navidrome experimental builds | Dimmed/skipped track indicators and skip-aware library detail when exposed by the server. |
+| [Podcast support](https://github.com/RFLundgren/navidrome_experimental/blob/master/PODCAST_PLAN.md) | `stable` and `develop` | Podcasts section, channel browsing, episode playback, remote podcast attribution, and desktop-side podcast integration. |
+| [Physical folder browsing](https://github.com/RFLundgren/navidrome_experimental/blob/master/navidrome-folder-roadmap.md) | `stable` and `develop` | Folder roots, folder browsing, visible-track playback, selected-folder ZIP download, and current-folder ZIP download. |
+| [Enhanced scrobble attribution](https://github.com/RFLundgren/navidrome_experimental#enhanced-scrobble-attribution-pulse-integration) | `stable` and `develop` for base attribution; newer Pulse source/device, origin, playback-mode, and source/origin matrix cards require `develop` | `nd_source`, playback origin, and playback-mode attribution for desktop music playback and richer Pulse/source context when available to the server and plugins. |
+| [Pulse insights](https://github.com/RFLundgren/pulse) | Navidrome with plugin support, build dated 2026-03-03 or later, plus the Pulse plugin. Newer Pulse source/device, origin, playback-mode, and source/origin matrix breakdowns require navidrome-experimental `develop` plus a compatible Pulse plugin. | Weekly, monthly, and yearly listening recap cards and story surfaces in Cirque Desktop, including top artists, tracks, albums, genres, playback origin, source/device, streamed/downloaded, and other plugin-provided insight sections. |
+| [User-defined song tagging](https://github.com/RFLundgren/navidrome_experimental#user-defined-song-tagging-experimental) | `develop` only | My Tags visibility, tag browsing, and tag-based desktop library workflows. |
+| [AI Genre / AI Mood / My Tags dashboards](https://github.com/RFLundgren/navidrome_experimental#ai-genre--ai-mood--my-tags-dashboards-experimental) | `develop` only | Library dashboards for AI Tags and My Tags, including desktop-side tag drill-in and paging. |
+| [Skip / auto-pass disliked songs](https://github.com/RFLundgren/navidrome_experimental#skip--auto-pass-disliked-songs-experimental) | `develop` only | Dimmed/skipped track indicators in Cirque Desktop and skip-aware detail views where the server exposes them. |
+
+Features marked `develop` only have not reached a tagged `stable` checkpoint yet. See [Getting navidrome-experimental](https://github.com/RFLundgren/navidrome_experimental#getting-navidrome-experimental) for what the two tags mean.
 
 Experimental repositories:
 
 - Navidrome experimental fork: [RFLundgren/navidrome_experimental](https://github.com/RFLundgren/navidrome_experimental)
 - AI auto tagging plugin: [RFLundgren/AI-auto-tagging-plugin](https://github.com/RFLundgren/AI-Auto-Tagging-Plugin)
-- AI mood playlists plugin: [RFLundgren/AI-Mood-Playlists-Plugin](https://github.com/RFLundgren/ai-mood-playlists)
-- Pulse plugin and insight system: [RFLundgren/pulse](https://github.com/RFLundgren/navidrome-pulse)
+- AI mood playlists plugin: [RFLundgren/AI-Mood-Playlists-Plugin](https://github.com/RFLundgren/AI-Mood-Playlists-Plugin)
+- Pulse plugin and insight system: [RFLundgren/pulse](https://github.com/RFLundgren/pulse)
 
 ### Pulse Notes
 
-Pulse is not part of the normal Subsonic API. It requires a Navidrome build with plugin support plus the Pulse plugin itself. It records scrobbles and writes generated insight snapshots that Cirque Desktop can read and render as Pulse overview cards and story-style recap surfaces.
+Pulse is not part of the normal Subsonic API. It requires a Navidrome build with plugin support, currently documented by Pulse as a build dated 2026-03-03 or later, plus the Pulse plugin itself. It records scrobbles and writes generated insight snapshots that Cirque Desktop can read and render as Pulse overview cards and story-style recap surfaces.
 
 Pulse starts collecting from the point it is installed. It does not import historical listening from Last.fm or other services. After installation, play music normally and allow the plugin scheduler to run before expecting real cards to appear in Cirque Desktop.
 
@@ -82,6 +87,8 @@ Cirque Desktop can render Pulse sections such as:
 - story-mode recap cards
 
 Older Pulse payloads still load. Newer sections only appear when the server and plugin provide them.
+
+Desktop source/client attribution requires navidrome-experimental `develop` and compatible Pulse plugin support for Cirque attribution hints. Cirque Desktop sends lightweight `nd_source`, `nd_origin`, and `nd_playback_mode` values for music playback and `nd_source` for remote podcast episode streams; standard Navidrome ignores these extra parameters. Pulse source/device, playback-origin, streamed/downloaded, and source/origin matrix breakdowns are not available in the current `stable` navidrome-experimental channel.
 
 ## Desktop Feature Highlights
 
