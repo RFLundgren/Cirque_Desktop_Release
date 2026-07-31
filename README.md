@@ -104,6 +104,62 @@ Cirque Desktop currently includes:
 - Pulse overview, story mode, home recap card, and plugin-backed recap parsing
 - Audio Profiles, local AutoEQ import, and guarded NAudio DSP validation paths
 
+## Screenshots
+
+### Home Discovery
+
+Home discovery and resume surfaces.
+
+![Home](screenshots/home.png)
+
+### Library Browsing
+
+Library browsing across core and optional server-backed sections.
+
+![Library](screenshots/library.png)
+
+### Now Playing
+
+Desktop playback, queue, and now playing workflow.
+
+![Now Playing](screenshots/nowplaying.png)
+
+### Downloads
+
+Downloaded media and local playback support.
+
+![Downloads](screenshots/librarydownloads.png)
+
+### Podcasts
+
+Podcast channels and episode playback on supported servers.
+
+![Podcasts](screenshots/podcasts.png)
+
+### Folders
+
+Physical folder browsing on supported Navidrome builds.
+
+![Folders](screenshots/folders.png)
+
+### Pulse Overview
+
+Pulse monthly recap overview.
+
+![Pulse Monthly Overview](screenshots/pulsemonthlyoverview.png)
+
+### Pulse Story
+
+Pulse story cards with richer listening context.
+
+![Pulse Weekly Story](screenshots/pulseweeklystorysource.png)
+
+### Settings
+
+Connection profiles, settings, and desktop configuration.
+
+![Settings](screenshots/settings.png)
+
 ## Install
 
 1. Open the latest release.
