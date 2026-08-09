@@ -6,13 +6,15 @@ Cirque Desktop is not open source. It is currently shared for testing and is pla
 
 ## Current Downloads
 
-- Windows x64: GitHub release asset `Cirque.Desktop.v1.0.2.win-x64.zip`
-- Windows ARM64: GitHub release asset `Cirque.Desktop.v1.0.2.win-arm64.zip`
-- Version: `1.0.2`
-- Build type: self-contained packaged Windows executable
-- Primary executable: `Cirque.Desktop.App.exe`
+- **Windows x64 Setup (Installer + Auto-Updater)**: `Cirque.Desktop.v1.0.41.win-x64.Setup.exe`
+- **Windows x64 Portable**: `Cirque.Desktop.v1.0.41.win-x64.zip`
+- **Windows ARM64 Setup (Installer + Auto-Updater)**: `Cirque.Desktop.v1.0.41.win-arm64.Setup.exe`
+- **Windows ARM64 Portable**: `Cirque.Desktop.v1.0.41.win-arm64.zip`
+- **Version**: `1.0.41`
+- **Build type**: Self-contained packaged Windows executables
+- **Primary executable**: `Cirque.Desktop.App.exe`
 
-Download the asset that matches your PC architecture, extract the zip to a normal folder, then run `Cirque.Desktop.App.exe`.
+For standard setup, download `Cirque.Desktop.v1.0.41.win-x64.Setup.exe` and run the installer. For portable use, download the `.zip` matching your architecture, extract to a folder, and run `Cirque.Desktop.App.exe`.
 
 ## Device Compatibility
 
