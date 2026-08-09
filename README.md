@@ -162,13 +162,26 @@ Connection profiles, settings, and desktop configuration.
 
 ![Settings](screenshots/settings.png)
 
-## Install
+## Installation & Updates
 
-1. Open the latest release.
-2. Download the correct zip for your machine:
-   `win-x64` for Intel/AMD Windows PCs or `win-arm64` for Windows on ARM.
-3. Extract the zip to a normal folder such as `C:\Apps\Cirque Desktop`.
+### Option A: Standard Installer (Recommended)
+1. Open the [Latest Release](https://github.com/RFLundgren/Cirque_Desktop_Release/releases/latest).
+2. Download the Installer executable for your PC architecture:
+   - `win-x64` (Intel/AMD Windows PCs): `Cirque.Desktop.v1.0.41.win-x64.Setup.exe`
+   - `win-arm64` (ARM64 Windows PCs): `Cirque.Desktop.v1.0.41.win-arm64.Setup.exe`
+3. Run `Setup.exe`. No Administrator / UAC rights are required.
+4. **Automatic Updates**: When a new version is released, Cirque Desktop automatically checks for updates on launch, downloads them in the background, and prompts you to restart to apply the update seamlessly.
+
+---
+
+### Option B: Portable Version (Standalone ZIP)
+1. Open the [Latest Release](https://github.com/RFLundgren/Cirque_Desktop_Release/releases/latest).
+2. Download the Portable ZIP for your PC architecture:
+   - `win-x64` (Intel/AMD Windows PCs): `Cirque.Desktop.v1.0.41.win-x64.zip`
+   - `win-arm64` (ARM64 Windows PCs): `Cirque.Desktop.v1.0.41.win-arm64.zip`
+3. Extract the `.zip` archive to any normal folder (e.g. `C:\Apps\Cirque Desktop`).
 4. Run `Cirque.Desktop.App.exe`.
+5. **Updating Portable Installs**: All settings, connection profiles, saved passwords, audio profiles, and downloaded music are safely stored in `%LocalAppData%\CirqueDesktop`. When updating a portable installation, simply extract the new release `.zip` into your existing application folder — all your personal data, queues, and settings remain 100% intact!
 
 ## First Test Checklist
 
