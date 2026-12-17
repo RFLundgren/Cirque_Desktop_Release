@@ -6,9 +6,9 @@ Cirque Desktop is distributed for testing and evaluation.
 
 ## Current Downloads
 
-- **Windows x64 Setup**: [downloads/Cirque.Desktop.v1.0.41.win-x64.Setup.exe](downloads/Cirque.Desktop.v1.0.41.win-x64.Setup.exe)
-- **Windows ARM64 Setup**: [downloads/Cirque.Desktop.v1.0.41.win-arm64.Setup.exe](downloads/Cirque.Desktop.v1.0.41.win-arm64.Setup.exe)
-- **Version**: `1.0.41`
+- **Windows x64 Setup**: [downloads/Cirque.Desktop.v1.0.42.win-x64.Setup.exe](downloads/Cirque.Desktop.v1.0.42.win-x64.Setup.exe)
+- **Windows ARM64 Setup**: [downloads/Cirque.Desktop.v1.0.42.win-arm64.Setup.exe](downloads/Cirque.Desktop.v1.0.42.win-arm64.Setup.exe)
+- **Version**: `1.0.42`
 - **Build type**: Per-user Windows installer
 - **Primary executable after install**: `Cirque.Desktop.App.exe`
 - **Minimum OS**: Windows 10 version 2004 / build 19041 or later
@@ -39,6 +39,8 @@ Desktop-specific capabilities include:
 - Includes AI Tags, My Tags, skipped-track indicators, and richer drill-in dashboards where supported by the connected server
 - Renders Pulse overview and story recap surfaces when compatible Pulse snapshots are available
 - Includes desktop DSP/audio-profile features such as EQ, dynamics, stereo shaping, and AutoEQ import
+- Plays the internet radio stations saved on your Navidrome server, with Artist Radio and Song Radio, synced lyrics and a fuller mini player
+- Sorts playlists into collapsible groups on a Navidrome Experimental server that has playlist groups, with a group box when saving the queue, a Smart Mix or a new playlist
 
 ## Server Compatibility
 
@@ -69,12 +71,14 @@ Important: not every experimental feature is available in every `navidrome-exper
 | [User-defined song tagging](https://github.com/RFLundgren/navidrome_experimental#user-defined-song-tagging-experimental) | `develop` only | My Tags visibility, tag browsing, and tag-based desktop library workflows |
 | [AI Genre / AI Mood / My Tags dashboards](https://github.com/RFLundgren/navidrome_experimental#ai-genre--ai-mood--my-tags-dashboards-experimental) | `develop` only | Library dashboards for AI Tags and My Tags, including desktop-side tag drill-in and paging |
 | [Skip / auto-pass disliked songs](https://github.com/RFLundgren/navidrome_experimental#skip--auto-pass-disliked-songs-experimental) | `develop` only | Dimmed/skipped track indicators in Cirque Desktop and skip-aware detail views where the server exposes them |
+| [Playlist groups](https://github.com/RFLundgren/navidrome_experimental#playlist-groups-experimental) | `develop` only | Library > Playlists as collapsible groups, Move to Group, and a group box when saving playlists. The AI Mood Playlists and AI Daily Mixes plugins (0.4.0 or later) file their playlists in groups |
 
 Experimental repositories:
 
 - Navidrome experimental fork: [RFLundgren/navidrome_experimental](https://github.com/RFLundgren/navidrome_experimental)
 - AI auto tagging plugin: [RFLundgren/AI-auto-tagging-plugin](https://github.com/RFLundgren/AI-Auto-Tagging-Plugin)
 - AI mood playlists plugin: [RFLundgren/AI-Mood-Playlists-Plugin](https://github.com/RFLundgren/AI-Mood-Playlists-Plugin)
+- AI daily mixes plugin: [RFLundgren/AI_Daily_Mixes_Plugin](https://github.com/RFLundgren/AI_Daily_Mixes_Plugin)
 - Pulse plugin and insight system: [RFLundgren/pulse](https://github.com/RFLundgren/pulse)
 
 ## Pulse Notes
@@ -115,8 +119,8 @@ Pulse starts collecting from the point it is installed. It does not import histo
 ## Installation
 
 1. Download the installer that matches your PC architecture:
-   - `Cirque.Desktop.v1.0.41.win-x64.Setup.exe` for Intel/AMD Windows PCs
-   - `Cirque.Desktop.v1.0.41.win-arm64.Setup.exe` for ARM64 Windows PCs
+   - `Cirque.Desktop.v1.0.42.win-x64.Setup.exe` for Intel/AMD Windows PCs
+   - `Cirque.Desktop.v1.0.42.win-arm64.Setup.exe` for ARM64 Windows PCs
 2. Run the installer.
 3. Complete the install wizard.
 4. Launch Cirque Desktop and complete connection setup.

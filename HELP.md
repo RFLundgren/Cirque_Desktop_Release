@@ -1,75 +1,6 @@
 # Cirque Desktop Help
 
-Cirque Desktop is a Windows music client for Navidrome and compatible Subsonic API servers. This guide is written as a practical user manual: find the topic you need, follow the steps, then use the checks at the end of the section if something does not behave as expected.
-
-The guide is grouped by task: setup, settings, audio, library, playback, downloads, support, and troubleshooting.
-
-## Index
-
-### Getting Started
-
-1. [What Cirque Desktop Supports](#what-cirque-desktop-supports)
-2. [Before You Connect](#before-you-connect)
-3. [First Run Setup](#first-run-setup)
-4. [Connection Types](#connection-types)
-5. [Settings And Saved Connections](#settings-and-saved-connections)
-6. [Display And Themes](#display-and-themes)
-7. [Privacy And Licenses](#privacy-and-licenses)
-
-### Pulse
-
-8. [Pulse - Quick Start](#pulse---quick-start)
-9. [Pulse](#pulse)
-
-### Audio Profiles
-
-10. [Audio Profiles - Quick Start](#audio-profiles---quick-start)
-11. [Audio Profiles - Overview And Routing](#audio-profiles---overview-and-routing)
-12. [Audio Profiles - Parametric EQ](#audio-profiles---parametric-eq)
-13. [Audio Profiles - Dynamic EQ](#audio-profiles---dynamic-eq)
-14. [Audio Profiles - Gate And Compressor](#audio-profiles---gate-and-compressor)
-15. [Audio Profiles - Exciter Width And Crossfeed](#audio-profiles---exciter-width-and-crossfeed)
-16. [Audio Profiles - Convolution Reverb](#audio-profiles---convolution-reverb)
-17. [Audio Profiles - Presets And AutoEQ](#audio-profiles---presets-and-autoeq)
-
-### Home And Library
-
-18. [Offline Mode](#offline-mode)
-19. [Home](#home)
-20. [Library Albums](#library-albums)
-21. [Library Artists](#library-artists)
-22. [Library Songs](#library-songs)
-23. [Library Genres](#library-genres)
-24. [Library Folders](#library-folders)
-25. [Library Playlists](#library-playlists)
-26. [Starring And Favorites](#starring-and-favorites)
-27. [Library Downloads](#library-downloads)
-28. [Search](#search)
-29. [Album Detail And Starting Playback](#album-detail-and-starting-playback)
-
-### Playback
-
-30. [Mini-Player](#mini-player)
-31. [Playing Screen](#playing-screen)
-32. [Queue Shuffle And Repeat](#queue-shuffle-and-repeat)
-33. [Streaming Quality](#streaming-quality)
-34. [Background Playback And System Controls](#background-playback-and-system-controls)
-35. [Listening History Sync](#listening-history-sync)
-36. [Bluetooth And Windows Audio Outputs](#bluetooth-and-windows-audio-outputs)
-
-### Smart Mixes And Support
-
-37. [Smart Mixes And Playlists](#smart-mixes-and-playlists)
-38. [Download Network And Storage Settings](#download-network-and-storage-settings)
-39. [Keyboard Shortcuts](#keyboard-shortcuts)
-40. [System Tray](#system-tray)
-41. [Support Cirque](#support-cirque)
-42. [Release Notes](#release-notes)
-43. [Troubleshooting](#troubleshooting)
-44. [Glossary](#glossary)
-45. [What Is Still Planned](#what-is-still-planned)
-
----
+Cirque Desktop is a Windows music client for Navidrome and compatible Subsonic API servers. Help is grouped into topics: pick a topic, search for a word, or open the Troubleshooter. Each section gives the steps, then notes, then checks to run if something does not behave as expected.
 
 ## What Cirque Desktop Supports
 
@@ -90,9 +21,11 @@ Cirque Desktop connects to your own Navidrome server and lets you browse, search
 - Downloads are supported for albums, playlists, and tracks.
 - Smart Mixes are supported from Home, Genres, Favorites, and Artist detail.
 - Pulse recaps are supported when the optional Navidrome Pulse plugin is installed.
+- Original-quality streaming and downloads: Cirque asks the server for the file itself, not a converted copy.
+- Quality badges such as `FLAC 24/96` on songs, albums, Now Playing, Up Next and the mini player.
+- Exclusive (bit-perfect) output to a USB DAC or other device, with gapless playback, a live bit-perfect check, and an output badge that shows exactly what reaches the device.
+- Windows media controls (media keys, the media flyout and lock screen) and Previous, Play/Pause and Next buttons on the taskbar thumbnail, on every playback engine.
 - Audio Profiles support EQ, dynamics, stereo shaping, reverb, presets, local AutoEQ import, and route assignment when the `NAudio DSP` engine is selected.
-
-[Back to Index](#index)
 
 ---
 
@@ -119,8 +52,6 @@ Cirque Desktop needs a reachable Navidrome or compatible Subsonic API server bef
 - If the server does not load in your browser, fix that first before troubleshooting Cirque.
 - If you use Tailscale or another VPN, connect it before testing the profile.
 - If the address works in a browser but not in Cirque, check the saved port, protocol, and password.
-
-[Back to Index](#index)
 
 ---
 
@@ -153,8 +84,6 @@ First Run Setup appears when Cirque Desktop has no saved server profile.
 - If test succeeds but nothing loads later, re-open the profile and confirm you saved the correct password.
 - If the server changed address, port, or protocol, update those values before saving again.
 
-[Back to Index](#index)
-
 ---
 
 ## Connection Types
@@ -180,7 +109,7 @@ Connection type tells Cirque Desktop how to treat the address you enter and whic
 - `Tailscale / VPN` is for private mesh or VPN routes such as Tailscale, WireGuard, or MagicDNS.
 - `Domain / HTTPS` is for public domain or reverse-proxy access, usually on port `443`.
 - `Custom` exists for unusual cases that do not match the standard patterns.
-- You can keep multiple saved profiles and let automation choose the first reachable one in this order:
+- You can keep multiple saved profiles. Automation tries your active profile first. If it cannot be reached, it picks the first reachable one in this order:
   1. `Local / LAN`
   2. `Tailscale / VPN`
   3. `Domain / HTTPS`
@@ -192,8 +121,6 @@ Connection type tells Cirque Desktop how to treat the address you enter and whic
 - If a VPN profile works only sometimes, confirm the VPN is fully connected before running connection automation.
 - If a public domain works in a browser but not in Cirque, verify the profile is saved as `https` and the correct public port.
 
-[Back to Index](#index)
-
 ---
 
 ## Settings And Saved Connections
@@ -203,18 +130,22 @@ Settings is organised into focused pages so you can find what you need quickly. 
 ### How to use it
 
 1. Open `Settings`.
-2. Click `Connection` to add, test, save, load, update, or delete server profiles.
-3. Click `Playback` to change streaming mode, crossfade, manual skip behavior, and playback engine.
-4. Click `Offline & Downloads` to manage Offline Mode, network policy, storage limit, repair actions, and download location.
-5. Click `Display` to manage theme, accent color, navigation strip position, chip visibility, sidebar width, and artwork cache.
-6. Click `Pulse` to refresh or review recap behavior when the plugin is installed.
-7. Click `Audio Profiles` to create, assign, import, and compare listening profiles.
-8. Click `Genre Groups` to merge raw genres into cleaner local display groups.
-9. Click `About & Support` to open diagnostics, release notes, support tools, and donation options.
+2. Click `Connection` to add, test, save, edit, or delete server profiles.
+3. To change a saved profile, click its `Edit` button. The editor fills in and says which profile you are editing. Change what you need and click `Save Profile` (there is one under the credentials too).
+4. Click `Playback` to change streaming quality, exclusive (bit-perfect) output, crossfade, manual skip behavior, and playback engine.
+5. Click `Offline & Downloads` to manage Offline Mode, network policy, storage limit, repair actions, and download location.
+6. Click `Display` to manage lyrics, theme, accent color, navigation strip position, chip visibility, sidebar width, and artwork cache.
+7. Click `Pulse` to refresh or review recap behavior when the plugin is installed.
+8. Click `Audio Profiles` to create, assign, import, and compare listening profiles.
+9. Click `Genre Groups` to merge raw genres into cleaner local display groups.
+10. Click `About & Support` to open diagnostics, release notes, support tools, and donation options.
 
 ### Notes
 
 - Saved profiles remain available across restarts.
+- Editing a profile changes it in place. Leaving the password field empty keeps the stored password, and a new name renames the profile instead of leaving a copy behind.
+- Changing the address, port or transport clears the old resolved address, so the saved list shows the new one.
+- With automation on, Cirque tries the profile you made active first, and only falls back to the type order when that one cannot be reached.
 - Deleting a saved profile also removes its protected stored credential.
 - Automation is opt-in. It does not switch profiles unless you enable it.
 - Offline fallback is separate from connection automation and only triggers if you enabled that behavior.
@@ -225,8 +156,6 @@ Settings is organised into focused pages so you can find what you need quickly. 
 - If no saved profile appears, go back to `Settings > Connection` and save one explicitly.
 - If you changed your Navidrome password, re-enter the new password in the profile and save again.
 - If automation chose the wrong profile, review the saved types and run `Run Automation Now` again after fixing them.
-
-[Back to Index](#index)
 
 ---
 
@@ -262,13 +191,11 @@ Display controls the visual look and layout of Cirque Desktop.
 - If artwork seems stale or mismatched, clear the artwork cache and reopen the affected screen.
 - If the navigation rail is on the top or bottom, the compact server-health indicator is hidden to preserve space.
 
-[Back to Index](#index)
-
 ---
 
 ## Privacy And Licenses
 
-Cirque Desktop does not include advertising or third-party analytics. It connects only to the server you configure and stores its working data locally on your Windows device.
+Cirque Desktop does not include advertising or third-party analytics. It connects only to the server you configure (and, when you play one, to an internet radio station or the optional lyrics lookup) and stores its working data locally on your Windows device.
 
 ### How to use it
 
@@ -281,14 +208,16 @@ Cirque Desktop does not include advertising or third-party analytics. It connect
 - Cirque stores connection profiles, queue state, recent searches, download state, audio profile settings, and other app preferences locally.
 - Protected credentials are stored locally for the saved profiles you create.
 - Diagnostics remain local unless you explicitly export a support bundle.
+- Lyrics your server does not have are looked up on LRCLIB (lrclib.net) when online lookup is on. Only the song's title, artist, album and length are sent; turn it off in `Settings > Display > Lyrics`.
+- Internet radio stations (Radios) play straight from each station's own address, so the station's server sees your IP address while you listen, as with any radio player. Cirque sends it nothing else.
+- Artist Radio, Song Radio and artist biographies come from your own server. Cirque contacts no other service for them (your server may ask Last.fm, depending on its settings).
+- Exclusive output writes a local log (`exclusive-output.log` in `%LOCALAPPDATA%\CirqueDesktop\logs`). It records song ids, formats and device events only, never your password, token or server address details.
 - Donation checkout happens in Stripe-hosted pages in your normal browser, not inside Cirque.
 
 ### If something is wrong
 
 - If you plan to share a support bundle, review it before sending it anywhere.
 - If you want to clear local support status or cached artwork, use the explicit settings actions instead of deleting files manually.
-
-[Back to Index](#index)
 
 ---
 
@@ -315,13 +244,15 @@ Pulse is the optional listening recap feature backed by the Navidrome Pulse plug
 - Story mode uses bottom detail cards for habit metrics and track stats, eliminating internal panel scrollbars.
 - Weekly, monthly, and yearly behavior depends on the plugin having already produced data.
 - When the active server and Pulse plugin support playback attribution, Pulse can also show `Where You Listened`, `Playback Origins`, `Playback Modes`, `Source By Content`, and `Source x Origin Matrix` sections using friendly labels such as `Windows Desktop`, `Phone`, `Android Auto`, `Album`, `Playlist`, `Search`, `Smart Mix`, `Queue`, `Downloaded`, and `Streamed`.
+- On the Listening Rhythm chapter, the Time-of-Day Window shows your plays in Morning (5am-12pm), Afternoon (12-5pm), Evening (5-10pm) and Night (10pm-5am), marks the busiest as `Peak Time`, and sizes the bars from your listening. Set the plugin's Time Zone so these follow your own clock.
+- The `Unlocked Badges` tile on the Listening Style chapter lists only the badges you earned this period, such as `Marathoner` (a 50+ minute session), `Night Owl`, `Album Purist`, `Sonic Explorer` (10+ artists) and `Daily Streak` (5+ days), or `None yet`.
+- Desktop reports where each play started: `Album`, `Search`, `Playlist`, `Artist`, `Smart Mix`, `Radio`, `Library`, `Downloads`, `Folders` or `Queue` (Home's recently-played list counts as `Queue`). `Library`, `Downloads` and `Folders` need Pulse plugin v1.5.0 or later.
+- The story's Content Breakdown panel shows your music plays, podcast episodes and radio plays with their shares, plus the device or player each mostly came from. The device split needs Pulse plugin v1.5.0 or later.
 
 ### If something is wrong
 
 - If Pulse is unavailable, confirm the plugin is installed and the server is reachable.
 - If no recap appears yet, the plugin may still be collecting enough listening data.
-
-[Back to Index](#index)
 
 ---
 
@@ -344,6 +275,8 @@ Pulse shows plugin-backed weekly, monthly, and yearly listening recaps.
 - `Story` mode presents full 13-slide recap chapters with dedicated radar and frequency histogram visualizers on slides 12 and 13.
 - `Where You Listened` shows overall source-tagged playback breakdown.
 - `Source By Content` shows which source led different content types, such as music or podcasts, when the plugin provides those details.
+- `Podcasts & Shows` appears only for periods where you listened to podcasts. It shows how many episodes you played, how long you listened, your top shows and your latest episodes (the episode list needs Pulse plugin v1.1.4 or later).
+- With Pulse plugin v1.4.0 or later every user on the server has their own recap, and Cirque always shows the one for the profile you are signed in as.
 - The Home card can be dismissed without removing the recap itself.
 - Pulse system playlists remain hidden from the normal playlist library.
 
@@ -351,8 +284,6 @@ Pulse shows plugin-backed weekly, monthly, and yearly listening recaps.
 
 - If `Refresh` reports a connection problem, test the active saved profile in `Settings > Connection`.
 - If Pulse content appears out of date, refresh it again after the plugin finishes its next server-side run.
-
-[Back to Index](#index)
 
 ---
 
@@ -391,8 +322,6 @@ If you have never used EQ or audio processing before, start here. The goal is to
 - If the wrong profile applied, open that profile and check its route assignments.
 - If you want a simple starting point, use a preset or local AutoEQ import instead of building a curve manually.
 
-[Back to Index](#index)
-
 ---
 
 ## Audio Profiles - Overview And Routing
@@ -421,6 +350,7 @@ Audio Profiles are named listening profiles that can apply automatically based o
   5. selected active profile
   6. default profile
   7. first enabled profile
+- While exclusive (bit-perfect) output is on, Audio Profiles are paused, because the device must receive the file's own samples. They still apply to songs that fall back to standard playback, and they come back when you turn exclusive output off in `Settings > Playback`.
 - The profile editor is split into focused areas so you can edit the current profile directly instead of recreating it.
 
 ### If something is wrong
@@ -428,8 +358,6 @@ Audio Profiles are named listening profiles that can apply automatically based o
 - If the wrong profile keeps applying, remove the incorrect route assignment and save again.
 - If Bluetooth route matching is too broad, use a specific Bluetooth name assignment instead of generic Bluetooth.
 - If a profile sounds right but does not persist, confirm you clicked `Save Profile` after testing.
-
-[Back to Index](#index)
 
 ---
 
@@ -458,8 +386,6 @@ EQ changes tonal balance by boosting or cutting specific frequency bands.
 - If the sound becomes harsh or distorted, reduce high-frequency boosts and lower preamp.
 - If the sound becomes muddy, reduce heavy low-mid boosts before adding more treble.
 
-[Back to Index](#index)
-
 ---
 
 ## Audio Profiles - Dynamic EQ
@@ -487,8 +413,6 @@ Dynamic EQ changes how much a band is boosted or cut only when the signal in tha
 - If you hear no change, lower the threshold so the band reacts more often.
 - If the effect feels too aggressive, reduce the ratio.
 
-[Back to Index](#index)
-
 ---
 
 ## Audio Profiles - Gate And Compressor
@@ -515,8 +439,6 @@ Gate and compressor control dynamics rather than tone.
 - If playback sounds flattened or lifeless, reduce compression.
 - If quiet detail disappears, the gate may be set too aggressively.
 
-[Back to Index](#index)
-
 ---
 
 ## Audio Profiles - Exciter Width And Crossfeed
@@ -542,8 +464,6 @@ These tools shape presence and stereo presentation.
 
 - If the sound becomes fatiguing, reduce exciter first.
 - If the stereo image becomes vague, reduce width or crossfeed.
-
-[Back to Index](#index)
 
 ---
 
@@ -573,8 +493,6 @@ Desktop supports a guarded reverb stage with wet mix and optional impulse-respon
 - If the result feels washed out, lower wet mix.
 - If selecting a file has no effect, confirm the profile is active and `NAudio DSP` is the selected playback engine.
 
-[Back to Index](#index)
-
 ---
 
 ## Audio Profiles - Presets And AutoEQ
@@ -602,8 +520,6 @@ Desktop supports built-in presets, local AutoEQ text import, and local AutoEQ re
 - If an imported preset sounds extreme, reduce preamp and compare against flat.
 - If the file does not import cleanly, try a standard AutoEQ text export or a simpler Equalizer APO-style file.
 
-[Back to Index](#index)
-
 ---
 
 ## Offline Mode
@@ -630,8 +546,6 @@ Offline Mode switches library browsing to local downloaded music instead of the 
 - If only Downloads appears and you expected the live server, turn Offline Mode off.
 - If a downloaded album is missing offline, confirm the download actually completed first.
 
-[Back to Index](#index)
-
 ---
 
 ## Home
@@ -641,7 +555,7 @@ Home is the main landing screen for shelves, quick actions, recently played, and
 ### How to use it
 
 1. Open `Home`.
-2. Use `Quick Actions` to jump to `Library`, `Search`, `Offline Downloads`, or `Smart Mix Builder`.
+2. Use `Quick Actions` to jump to `Library`, `Search`, `Downloads`, or `Smart Mix Builder`.
 3. Open items directly by clicking their cards.
 4. Drag or click-scroll horizontal shelves with the mouse.
 5. Use `Recently Played` to resume or reopen recent listening.
@@ -659,8 +573,6 @@ Home is the main landing screen for shelves, quick actions, recently played, and
 - If shelves do not load, test the active saved connection in `Settings > Connection`.
 - If items click but nothing opens, refresh Home and confirm the connection is still active.
 - If artwork is missing repeatedly, refresh or clear the artwork cache in Display settings.
-
-[Back to Index](#index)
 
 ---
 
@@ -688,8 +600,6 @@ Library Albums shows all albums available from the current live server library o
 - If the filter returns nothing, clear it and confirm albums exist in Navidrome.
 - If cards look stale, refresh the library or clear the artwork cache.
 
-[Back to Index](#index)
-
 ---
 
 ## Library Artists
@@ -716,8 +626,6 @@ Library Artists shows all artists from the active library.
 - If similar artists or about text are missing, confirm the server-side integration exists.
 - If no artists appear, test the connection and refresh the library.
 
-[Back to Index](#index)
-
 ---
 
 ## Library Songs
@@ -730,19 +638,22 @@ Library Songs shows tracks from the live library or offline library, depending o
 2. Click `Songs`.
 3. Use the filter box to narrow the song list.
 4. Click a song row or card to start playback or open the relevant context action path.
-5. Right-click a song for track actions such as favorite, playlist operations, download, or remove from playlist when applicable.
+5. Tick `Bit-perfect only` to show just the songs that would play bit-perfect on your DAC in exclusive mode. Albums, artists and playlists are not filtered.
+6. Right-click a song for track actions such as favorite, playlist operations, download, or remove from playlist when applicable.
 
 ### Notes
 
 - Song rows can use album artwork where available so songs do not feel visually empty.
+- Each song shows a quality badge, such as `FLAC 24/96` or `MP3 320`. See Audio Quality Badges.
+- A check mark on a badge means the song would play bit-perfect on your DAC. See What Reaches Your DAC.
+- `Bit-perfect only` needs exclusive output on, Streaming Quality set to `Original`, and your DAC's formats read once (Cirque reads them when you turn exclusive output on, or press `Read device formats`).
 - Context actions differ slightly depending on whether the song is in a normal library surface, playlist surface, or downloads surface.
 
 ### If something is wrong
 
 - If a song plays but no metadata appears, check whether Navidrome itself has the track metadata.
+- If `Bit-perfect only` hides every song, check that exclusive output is on, Streaming Quality is `Original`, and `Settings > Playback > Device formats` lists your DAC's rates.
 - If the wrong album art appears, clear artwork cache and reopen the list.
-
-[Back to Index](#index)
 
 ---
 
@@ -768,8 +679,6 @@ Genres let you browse or mix music by genre, including optional local Genre Grou
 
 - If the raw genre list is empty in settings, use `Load Genres`.
 - If there are too many genres to scan manually, use the genre search box in `Genre Groups`.
-
-[Back to Index](#index)
 
 ---
 
@@ -800,9 +709,8 @@ AI Tags and My Tags are optional library sections backed by newer Navidrome buil
 - If the chip is visible but a tag list is empty, refresh the library and confirm the same tags appear in the server web client.
 - If the first page loads but paging looks stuck, confirm whether the summary range changes after clicking Next.
 
-[Back to Index](#index)
-
 ---
+
 ## Library Folders
 
 Library Folders appears only when the active server exposes physical folder browsing. It lets you browse folder roots, step into subfolders one level at a time, play visible tracks from the current folder level, and download either the whole current folder branch or only selected child folders.
@@ -831,13 +739,11 @@ Library Folders appears only when the active server exposes physical folder brow
 - If you only want a few album folders, use the checkboxes and `Download Selected` instead of `Download ZIP`.
 - If a folder opens but no items appear, confirm the server has indexed content in that physical folder and that the current user can see it.
 
-[Back to Index](#index)
-
 ---
 
 ## Library Playlists
 
-Playlists shows server playlists and lets you open, play, rename, download, sync, or delete them.
+Playlists shows server playlists and lets you open, play, rename, download, sync, clear, or delete them.
 
 ### How to use it
 
@@ -849,20 +755,26 @@ Playlists shows server playlists and lets you open, play, rename, download, sync
    - `Rename`
    - `Download`
    - `Enable Smart Sync`
+   - `Clear`
    - `Delete`
 5. Use track-level actions inside the playlist to play, favorite, add to playlist, or remove from the current playlist.
+6. To empty a playlist but keep it, click `Clear` on the playlist page (or right-click the playlist in Library and choose `Clear All Songs...`), then `Yes, Clear`.
+7. On a Navidrome Experimental server that has playlist groups, Playlists is shown in collapsible groups, then `Not in a group`, then `Shared with me`. Click a group's name to open or close it, untick `Grouped` for one plain list, and right-click one of your playlists and choose `Move to Group...` to file it (`No group` takes it out). The search box also matches group names.
+8. Saving the queue, a Smart Mix (artist, genre or favourites) or a new playlist from Add To Playlist has a `Group (optional)` box that suggests your existing groups. A saved queue starts in `Queues`, an artist mix in `Radio` and a genre mix in `Genres`; change them under `Settings` > `Display` > `Playlist Groups`.
 
 ### Notes
 
+- Groups belong to the playlist's owner. Playlists other people share with you stay in `Shared with me` and ignore their group. A group name can be up to 100 characters and cannot contain `/`.
+- Plugins that build playlists (AI Mood Playlists and AI Daily Mixes, 0.4.0 or later) file new playlists in a group but never move one you have re-filed.
+- Nothing about groups appears on a server without playlist groups.
 - Playlist track action buttons were aligned for consistent desktop layout.
 - Smart Sync for playlists focuses on queuing missing or failed tracks rather than acting as a full scheduled sync engine.
+- `Clear` removes every song from the playlist on your server, but keeps the playlist and its name so you can fill it again. It cannot be undone. `Delete` removes the playlist itself.
 
 ### If something is wrong
 
-- If rename or delete fails, confirm the server is reachable and the profile credentials are still valid.
+- If rename, clear or delete fails, confirm the server is reachable and the profile credentials are still valid. You can only change playlists you own.
 - If download fails for only some tracks, use the repair/retry tools in Downloads settings.
-
-[Back to Index](#index)
 
 ---
 
@@ -891,8 +803,6 @@ Favorites is the combined starred content surface for albums, artists, and songs
 - If a star action has no visible effect, confirm the server is reachable and the profile is signed in.
 - If favorites counts look stale, refresh the library or reopen the page after the star change completes.
 
-[Back to Index](#index)
-
 ---
 
 ## Library Downloads
@@ -903,23 +813,29 @@ Library Downloads shows everything saved locally for offline listening.
 
 1. Open `Library`.
 2. Click `Downloads`.
-3. Use the filter chips to narrow by status or type.
+3. Downloads opens on all your downloaded tracks; use the chips to group them by album, artist or playlist.
 4. Switch between `List` and `Grid` where supported.
 5. Open downloaded items directly from the list.
 6. Use repair actions if downloads are incomplete or missing.
 
 ### Notes
 
+- Downloads fetch the original file from the server (`download.view`), so a FLAC stays a FLAC even when the server transcodes streams.
+- Each download keeps the file's details (format, sample rate, bit depth, channels), so badges and bit-perfect checks work offline too. A download whose saved format differs from the original is marked as converted.
 - Downloaded music can be played locally without reaching the server.
 - Desktop tracks download progress with byte-based progress when the server provides size information.
+- While downloads are running, the bar at the bottom of the window fills as they progress and says how many are done, for example `Downloading 16 tracks in the background… 5 of 16 done (31%)`. Press `View Downloads` to open the list.
+- Up to three tracks download at the same time; the rest wait their turn as `Pending`.
+- Downloads opens on every downloaded track. Choose `Albums`, `Artists` or `Playlists` to group them, or `Songs` to go back to the full list. Tracks appear once they finish.
+- To play downloads, press `Play` on an album, artist, playlist or song, or click the row. An album plays in track order, a playlist in its own order and an artist album by album. Only finished tracks are queued, and they play from the saved files, so they work offline.
 - If a file goes missing from disk but the manifest entry still exists, repair tools can recover or clean it up.
 
 ### If something is wrong
 
 - If Downloads is empty, you need to download something first.
+- If tracks stay on `Pending` and never start, update to the latest build. Earlier builds could not start any queued download.
+- If an old download shows a lossy badge for a lossless album, it was saved by an earlier build through the stream path. Remove it and download it again to get the original file.
 - If an item is marked complete but the file is gone, use `Retry Missing Files` or `Remove Orphan Entries`.
-
-[Back to Index](#index)
 
 ---
 
@@ -938,13 +854,12 @@ Search finds artists, albums, and songs across the current server library.
 
 - Search results use a clear information hierarchy: artwork, main title, secondary metadata, and cleaner spacing.
 - Search uses the active connection profile and current server library.
+- Opening an album or artist from the results and then pressing Back brings you back to the same results, with your search still in the box. Back works the same way from the Library, and from one page to the page you opened it from.
 
 ### If something is wrong
 
 - If all searches return nothing, confirm the connection is active and the server library contains the expected content.
 - If some artwork is missing in results, refresh or clear artwork cache.
-
-[Back to Index](#index)
 
 ---
 
@@ -966,6 +881,9 @@ Album detail is the main launch point for album playback, downloads, favorites, 
 
 ### Notes
 
+- The album header shows the album's quality tier, plus the shared format and resolution (such as `Hi-Res · FLAC 24/96`) when every track matches. The lowest track decides the tier.
+- The header badge gets a check mark when every track would play bit-perfect on your DAC.
+- Each track row has its own badge.
 - Album playback now queues the full album instead of playing only the first track.
 - Favorite state is shown on the album page if the album is already starred.
 - Clicking the album itself opens album detail directly; the old side panel workflow was removed.
@@ -974,8 +892,6 @@ Album detail is the main launch point for album playback, downloads, favorites, 
 
 - If only one track plays, check whether the queue was populated correctly and confirm the track list exists on the album page.
 - If track streaming errors mention server-side file paths or unsupported responses, confirm the Navidrome server can stream the file through its own web interface too.
-
-[Back to Index](#index)
 
 ---
 
@@ -986,20 +902,22 @@ The mini-player is the persistent compact playback bar.
 ### How to use it
 
 1. Start playback.
-2. Use the mini-player controls for play, pause, next, previous, seek, and open-now-playing.
+2. Use the mini-player controls for play, pause, next, previous, seek, lyrics, and open-now-playing.
 3. Click the resume/play control to continue playback from pause.
 
 ### Notes
 
+- The mini player shows artwork, title, artist and album, what plays next, shuffle, previous, play/pause, next and repeat, and a seek bar with elapsed and total time.
+- It also shows the current song's quality badge and the output badge, which says what actually reaches the device (for example `24/96 · Bit-perfect`). Hover it for an explanation.
+- The seek bar jumps to where you click and seeks once when you let go. While an internet radio station plays it shows `LIVE` and the seek bar is off.
 - Resume behavior was fixed so the Home resume action and mini-player transport use the actual playback state correctly.
 - The mini-player stays available while you move between screens.
+- The `Lyrics` button on the right opens Now Playing with the lyrics showing. It hides when lyrics are off in Settings > Display.
 
 ### If something is wrong
 
 - If the mini-player shows a track but playback does not resume, reopen the queue and confirm the current item is still present.
 - If metadata updates lag during heavy crossfade transitions, audio is usually still correct even if the Windows media overlay trails briefly.
-
-[Back to Index](#index)
 
 ---
 
@@ -1017,6 +935,10 @@ Playing is the full-screen playback surface for transport, queue context, and ac
 
 ### Notes
 
+- Click the artist's name under the song title for a popup with their photo and biography. What's playing carries on. Close it with Close, Esc or a click outside it, or click `Go to artist page` for their albums (Back brings you to Now Playing again).
+- The right-hand panel switches between `Up Next` and `Lyrics`. See Lyrics.
+- Now Playing shows the song's quality badge, the output badge (what reaches the device) and badges on Up Next. See What Reaches Your DAC.
+- Click anywhere on the seek bar to jump there, or drag the dot. Cirque seeks once, when you release the mouse, and ignores position updates while you hold it.
 - The Playing screen is the main place to review the active queue position and playback state.
 - Crossfade and SMTC behavior are described separately in the playback sections below.
 
@@ -1025,7 +947,36 @@ Playing is the full-screen playback surface for transport, queue context, and ac
 - If the Playing screen looks out of sync with the queue, reopen the queue after the current transition completes.
 - If the progress bar seems momentarily wrong during crossfade, that is the known SMTC progress limitation rather than an audio failure.
 
-[Back to Index](#index)
+---
+
+## Lyrics
+
+Now Playing has a Lyrics tab next to Up Next. Timed lyrics follow the song line by line, and clicking a line jumps there.
+
+### How to use it
+
+1. Click the `Lyrics` button in the player bar at the bottom of the window. Or open `Now Playing` (Ctrl+N) and click `Lyrics` at the top of the right-hand panel.
+2. Click `Up Next` to go back to the queue.
+3. Watch the current line light up and move to the middle as the song plays.
+4. Click any timed line to jump to that point in the song.
+5. Scroll the lyrics yourself to read ahead. They pick up the song again a few seconds later.
+
+### Notes
+
+- Cirque looks on your server first: the OpenSubsonic `getLyricsBySongId` call (timed lyrics from LRC files or embedded tags), then the older `getLyrics`. It only reads; it never changes the server or your files.
+- When your server has none and `Look up lyrics online when my server has none` is on, Cirque asks LRCLIB (lrclib.net), a free lyrics database. It sends only the song's title, artist, album and length.
+- Results, including "none found", are kept on this PC in `%LOCALAPPDATA%\CirqueDesktop\lyrics-cache`, so each song is looked up once. "None found" is checked again after a week.
+- The note under the lyrics says where they came from, and "(not timed)" for plain lyrics, which do not follow the song.
+- Instrumental songs say so. Podcasts have no lyrics.
+- Whether the Lyrics tab was open is remembered.
+- Turn lyrics off, or online lookup off, in `Settings > Display > Lyrics`. With lyrics off, the tab disappears and nothing is looked up.
+
+### If something is wrong
+
+- If it says no lyrics were found, click `Look again`. If your server should have them, check that Navidrome finds the `.lrc` file or embedded lyrics for that song.
+- If the lyrics run early or late, the LRC file's timings are off for this version of the song. An `[offset:]` tag in the LRC file shifts them.
+- If old or wrong lyrics keep showing, click `Clear kept lyrics` in `Settings > Display`, then open the song again.
+- If lyrics could not be loaded, check the connection to your server, or your internet connection for LRCLIB, then click `Look again`.
 
 ---
 
@@ -1035,16 +986,23 @@ Queue controls let you inspect, reorder, and continue the current listening sess
 
 ### How to use it
 
-1. Start playback from an album, playlist, song, favorite, or Smart Mix.
+1. Start playback from an album, playlist, song, favorite, Smart Mix, or Radio.
 2. Open `Now Playing`.
 3. Open the queue.
 4. Reorder or inspect items as needed.
 5. Toggle `Shuffle` or `Repeat`.
 6. Continue playback from the queue.
+7. To clear the queue, click `Clear` at the top right of `Up Next` and choose:
+   - `Clear Queue` to remove every song and stop playback.
+   - `Clear All But Current Song` to keep the song that is playing and remove everything else, so you can build a new queue behind it.
 
 ### Notes
 
 - Queue state is persisted locally and restored on restart when the app closes normally.
+- Your place in the current song is saved too: every 10 seconds while playing, when you pause and when Cirque closes. Press Play after starting Cirque again and it carries on from that spot ("Carrying on from 2:15, where you left off").
+- Artist Radio and Song Radio replace the queue with up to 100 songs. See Artist Radio And Song Radio.
+- A cleared queue stays cleared: it does not come back the next time you start Cirque. Use the `×` on a song to remove just that one.
+- Clearing the queue only affects this PC. Saved playlists on your server are not touched; to empty one of those, use `Clear` on the playlist's page.
 - Playback actions from albums, playlists, and Smart Mixes feed into the same queue system.
 
 ### If something is wrong
@@ -1052,61 +1010,217 @@ Queue controls let you inspect, reorder, and continue the current listening sess
 - If the queue disappears after a crash or forced close, the last persisted save may have been skipped.
 - If shuffle or repeat looks wrong, toggle it off and on once to confirm the visible state matches the playback state.
 
-[Back to Index](#index)
-
 ---
 
 ## Streaming Quality
 
-Streaming mode controls what Cirque asks the server to send.
+Streaming Quality controls what Cirque asks the server to send.
 
 ### How to use it
 
 1. Open `Settings`.
 2. Click `Playback`.
-3. Choose either:
-   - `Original`
-   - `Transcode MP3`
+3. Under `Streaming Quality`, choose one of:
+   - `Original (FLAC/MP3)`
+   - `Transcode (MP3 128kbps)`
+   - `Transcode (MP3 192kbps)`
+   - `Transcode (MP3 320kbps)`
 4. Test playback again on the same track if you are troubleshooting.
 
 ### Notes
 
-- `Original` is the default and usually the best choice when your server and network are healthy.
-- `Transcode MP3` is useful when the original format fails or the network is weaker.
-- Desktop crossfade uses two overlapping streams with equal-power fades.
+- `Original` is the default and the best choice when your server and network are healthy. Cirque asks for the file itself (`format=raw`, no bitrate limit), so the server's own transcoding rules for players do not shrink it.
+- The MP3 options ask the server to convert to MP3 at that bitrate. They save bandwidth on slow or metered connections.
+- Exclusive (bit-perfect) output and the bit-perfect check marks need `Original`. A converted stream is never bit-perfect, and the output badge shows it as, for example, `FLAC → MP3`.
+- Downloads always fetch the original file, whatever this setting says.
+- Desktop crossfade uses two overlapping streams with equal-power fades on standard playback.
 - Manual skip behavior can remain instant or use fade-in, depending on the playback setting.
 
 ### If something is wrong
 
-- If some formats fail in `Original`, switch to `Transcode MP3` and test again.
+- If some formats fail in `Original`, switch to an MP3 option and test again.
+- If the output badge shows `FLAC → MP3` while `Original` is selected, your server is converting anyway. Check the player's transcoding settings for `cirque-desktop` in Navidrome.
 - If crossfade sounds wrong after seeking manually, remember that manual seek cancels any in-progress fade state and returns playback to normal.
 
-[Back to Index](#index)
+---
+
+## Exclusive Output (Bit-Perfect)
+
+Exclusive output sends your music straight to the DAC or other output device, with no Windows mixer, resampling or volume in between. FLAC, WAV and AIFF files arrive bit-perfect: the device gets the file's own samples at the file's own rate.
+
+### How to use it
+
+1. Connect your USB DAC and pick it as the Windows output (or in Cirque's device list).
+2. Open `Settings > Playback`.
+3. Set `Streaming Quality` to `Original (FLAC/MP3)`.
+4. Turn on `Use exclusive output`.
+5. Play a FLAC song. The output badge on Now Playing and the mini player should read, for example, `24/96 · Bit-perfect`.
+6. Set the volume on your DAC. Leave Cirque's volume at 100%.
+
+### Notes
+
+- It is off by default. The change applies from the next song.
+- While Cirque plays, other apps cannot use the device. Cirque lets go of it 30 seconds into a pause, or 5 seconds after the queue ends, and takes it back when you press Play.
+- The Windows volume slider may stop working for the device. Use your DAC's own volume.
+- Samples are padded into a 32-bit container first (24-in-32, then 32-bit), which is still exact. Many USB DACs, the FiiO K13 R2R among them, only change rate when they get a 32-bit container.
+- The session stays open between songs of the same format. A song at a different rate or bit depth re-opens it, and the DAC's display changes.
+- MP3, AAC, ALAC and other formats are decoded by Windows and play through the same exclusive session. Lossy files are never bit-perfect, and the badge says so.
+- A song at a rate your device does not take plays through standard playback instead, and Settings shows why.
+- Audio Profiles are paused while exclusive output is on, and songs play gaplessly instead of crossfading.
+- Pause plays silence for a moment so resuming is instant.
+
+### If something is wrong
+
+- If the badge does not say Bit-perfect, hover it for the reason, and check that Streaming Quality is `Original`.
+- If the DAC's display does not change rate, run `Test DAC rate switching` (see Exclusive Output - Checks And Logs).
+- If another app reports the device is busy, pause Cirque for 30 seconds or stop playback.
+- If playback fails to start, Cirque falls back to standard playback and writes the reason to the output log.
+
+---
+
+## Exclusive Output - Gapless And Resilience
+
+In exclusive mode, Cirque plays albums without gaps, survives network drops, and pauses safely if the DAC goes away.
+
+### How to use it
+
+1. Play an album or a queue with exclusive output on.
+2. Near the end of each song, Cirque preloads the next one. When both use the same device format, the next song starts on the very next sample.
+3. Seek by clicking the seek bar or dragging the dot. Cirque fetches the part you jumped to straight away.
+4. If you unplug the DAC or another app takes it, Cirque pauses on the same song and position. Plug it back in and press Play.
+
+### Notes
+
+- Gapless hand-over starts about 12 seconds before the end of a song. The screen moves to the next song when its first sample is heard, not earlier.
+- When the next song has a different rate or bit depth, Cirque re-opens the device for it, which takes a moment.
+- A dropped download resumes where it stopped with an HTTP range request (up to 5 tries, waiting a little longer each time).
+- A seek far ahead of the download restarts it at the new point instead of waiting for everything in between. Parts already fetched are kept, so seeking back is instant.
+- A newer seek, or closing the song, cancels a seek still under way, so the seek bar never jumps around and Stop never waits.
+- When the DAC disappears, Cirque never switches to your speakers. It pauses, and Play re-opens the same device.
+- Closing Cirque waits at most 2 seconds for the device.
+- Cirque keeps several seconds of each song ready ahead of what you hear. Choose how much in Settings > Playback > Buffer ahead: Normal (6 seconds, the default), Large (15 seconds) or Very large (30 seconds). The choice applies from the next song.
+- If the buffer still runs out, Cirque pauses briefly until a third of it (at least 2 seconds) has refilled, then carries on. A short clean pause is better than music breaking up.
+
+### If something is wrong
+
+- If the music breaks up, or pauses for a moment and then carries on, songs are arriving from your server more slowly than they play. Set Buffer ahead to Large or Very large. A cable instead of Wi-Fi, for this PC or the server, helps most. The output log's "Supply:" lines show the download speed against what each song needs.
+- If there is a short gap between songs, the two songs probably have different rates or bit depths. That gap is the DAC switching rate.
+- If seeking waits a long time, your server or proxy may not support HTTP range requests.
+- If playback paused by itself, check the DAC's cable and power, and whether another app opened it in exclusive mode.
+
+---
+
+## Exclusive Output - Checks And Logs
+
+Settings > Playback has tools to see what your DAC accepts, prove that playback is bit-perfect, and test rate switching.
+
+### How to use it
+
+1. Open `Settings > Playback`.
+2. Click `Read device formats` to list the rates and sample layouts your DAC accepts in exclusive mode (Cirque also reads them when you turn exclusive output on).
+3. Play a FLAC song from start to end in exclusive mode, then read the `Bit-perfect check` line.
+4. Click `Test DAC rate switching` to play quiet 4-second tones at 44.1 and 96 kHz in each sample layout while you watch your DAC's display.
+5. Click `Open output log folder` to open the folder with `exclusive-output.log`.
+
+### Notes
+
+- The bit-perfect check hashes every sample Cirque hands to the device and compares the result with the MD5 stored in the FLAC file. A match proves the DAC received the file exactly.
+- The check runs by itself on FLAC songs played from start to end. Seeking skips it for that song.
+- The output badge's tooltip says when a song's samples matched the file's MD5.
+- Device formats must be read while Cirque is not using the device. If it is busy, pause for 30 seconds or stop playback first.
+- The rate test stops playback first.
+- The log records each device open, reuse and close with its format, seeks, gapless hand-overs and errors. It never contains your password or token.
+
+### If something is wrong
+
+- If `Read device formats` says the device is in use, pause for 30 seconds or stop playback, then read again.
+- If the rate test shows that only the 32-bit layouts switch your DAC, that is expected for many USB DACs, and Cirque already prefers them.
+- If no layout switches the DAC, check its driver and firmware, and send the output log with your report.
+- If the bit-perfect check fails, make sure Audio Profiles are paused (exclusive output on), the stream is `Original`, and nothing else is altering the signal.
+
+---
+
+## Audio Quality Badges
+
+Quality badges show what each file is, such as `FLAC 24/96`, `DSD64` or `MP3 320`. The colour shows its tier.
+
+### How to use it
+
+1. Look at any song list, Album Detail, album cards, Now Playing, Up Next or the mini player.
+2. Read the badge text for the format and resolution.
+3. Use the colour to compare at a glance.
+
+### Notes
+
+- Tiers, first match wins:
+  - `DSD`: DSD files (DSF, DFF), shown as DSD64, DSD128 and so on.
+  - Lossy files (MP3, AAC, Opus and others) get a plain grey badge with the bitrate.
+  - `Hi-Res`: lossless above 48 kHz.
+  - `24-bit`: lossless above 16 bits at up to 48 kHz.
+  - `CD`: other lossless files, such as 16/44.1.
+- When the server sends its own quality tier, Cirque uses it.
+- An album takes the tier of its lowest track. Album cards use the server's album tier, so they stay blank if your server does not send one; Album Detail works it out from its tracks.
+- A check mark on a badge means the song would play bit-perfect on your DAC. See What Reaches Your DAC.
+- The badge describes the file, not what you hear. The output badge on Now Playing describes what reaches the device.
+
+### If something is wrong
+
+- If badges are missing, the server did not send the file's details. Rescan the library in Navidrome.
+- If album cards never show a tier, your server does not send album quality tiers. Album Detail still shows one.
+
+---
+
+## What Reaches Your DAC
+
+The output badge on Now Playing and the mini player shows what actually reaches your device, not just what the file is.
+
+### How to use it
+
+1. Play a song.
+2. Read the output badge next to the song's quality badge.
+3. Hover it for an explanation.
+
+### Notes
+
+- `24/96 · Bit-perfect`: exclusive output, and the device receives the file's exact samples.
+- `16/44.1 → 48 kHz`: standard playback, and the Windows mixer resamples to the device's shared rate.
+- `FLAC → MP3`: the server sent a converted stream instead of the file. Set Streaming Quality to `Original`.
+- `24/192 → 24/96`: the file plays in exclusive mode but is converted, for example to a rate the device takes.
+- A lossy label in exclusive mode means Windows decoded the file and sent it over the exclusive session. Lossy files are never bit-perfect.
+- The file's own label alone means standard playback, which Cirque cannot read back.
+- Check marks on song and album badges say a song would play bit-perfect on your DAC: it is lossless, streamed as the original, and at a rate and bit depth the DAC accepts in exclusive mode.
+- Check marks and the `Bit-perfect only` filter in Library Songs use the device formats Cirque reads in `Settings > Playback`.
+
+### If something is wrong
+
+- If no check marks appear, turn on exclusive output, set Streaming Quality to `Original`, and click `Read device formats`.
+- If the badge says Bit-perfect but the DAC display shows a different rate, run `Test DAC rate switching` and send the output log.
 
 ---
 
 ## Background Playback And System Controls
 
-Cirque Desktop integrates with Windows System Media Transport Controls.
+Cirque Desktop works with the Windows media controls (System Media Transport Controls, SMTC) and adds buttons to its taskbar thumbnail.
 
 ### How to use it
 
 1. Start playback in Cirque.
-2. Use your keyboard media keys, lock screen controls, taskbar thumbnail controls, or Windows media overlay.
-3. Confirm those controls affect Cirque playback even when the window is not focused.
+2. Use your keyboard media keys, the Windows media flyout (from the volume indicator or quick settings), or the lock screen controls.
+3. Hover Cirque's taskbar icon and use the `Previous`, `Play/Pause` and `Next` buttons under the thumbnail.
+4. Drag the seek bar in the Windows media flyout to seek.
 
 ### Notes
 
-- Windows media keys, taskbar thumbnail controls, and lock screen media integration are supported.
-- The Windows overlay can show track title, artist, album, and artwork.
-- `Windows MediaPlayer` remains the recommended desktop default because its Windows integration is the most stable overall.
+- Media controls come from Cirque itself, not from one playback engine, so they work on every engine, including exclusive output.
+- The Windows flyout shows title, artist, album, artwork and position.
+- The taskbar `Play/Pause` button changes its icon with the playback state.
+- `Windows MediaPlayer` remains the recommended desktop default engine because its Windows integration is the most stable overall.
 
 ### If something is wrong
 
-- If media keys do not affect Cirque, another media app may currently own the active Windows media session.
-- If artwork is missing from the overlay, confirm the server actually provided artwork for the track.
-
-[Back to Index](#index)
+- If media keys do not affect Cirque, another media app may currently own the active Windows media session. Press play once in Cirque to take it back.
+- If artwork is missing from the flyout, confirm the server actually provided artwork for the track.
+- If the taskbar buttons are missing, check that the main window is showing in the taskbar (they are hidden while Cirque is minimized to the tray).
 
 ---
 
@@ -1136,8 +1250,6 @@ Cirque Desktop updates Navidrome listening history during normal playback and al
 - If Navidrome `Recently Played` is missing tracks, check diagnostics for scrobble queue or flush failures.
 - If you changed profiles or servers before pending history flushed, the old pending entries may not be accepted by the new active server.
 
-[Back to Index](#index)
-
 ---
 
 ## Bluetooth And Windows Audio Outputs
@@ -1155,6 +1267,8 @@ Desktop audio routing depends on Windows output devices rather than a mobile Blu
 ### Notes
 
 - Desktop route detection now uses Windows output metadata and heuristics to classify Bluetooth, USB DAC or interface devices, HDMI/display outputs, wired outputs, and speakers.
+- Standard playback goes through the Windows mixer, which resamples to the device's shared rate. For a USB DAC, turn on exclusive output to send the file's own samples. See Exclusive Output (Bit-Perfect).
+- Bluetooth is never bit-perfect: Windows re-encodes the audio for the Bluetooth codec.
 - Windows itself still controls the underlying codec, buffer path, and output selection.
 
 ### If something is wrong
@@ -1162,7 +1276,61 @@ Desktop audio routing depends on Windows output devices rather than a mobile Blu
 - If a device is classified too broadly, assign a specific route or Bluetooth name instead of relying on the generic type.
 - If switching outputs does not change the assigned profile immediately, refresh the route manually once and save the corrected assignment.
 
-[Back to Index](#index)
+---
+
+## Artist Radio And Song Radio
+
+Radio plays up to 100 songs from your own library: the artist's, mixed with songs by similar artists. It works like the Radio button in Navidrome's web player, and it's a bit different each time.
+
+### How to use it
+
+1. Open an artist's page and click `Radio`, or right-click an artist anywhere and choose `Artist Radio`.
+2. For a radio built around one song, right-click the song (in Search, the Library, an album or a playlist) and choose `Song Radio`. That song plays first.
+3. The radio replaces the current queue and starts playing straight away.
+
+### Notes
+
+- Your server picks the songs. Navidrome finds similar artists from its online sources, such as Last.fm, and mostly picks their popular songs that are in your library.
+- Only songs in your own library are played. Nothing is streamed from elsewhere.
+- The first radio for an artist can take up to a minute while Navidrome looks up similar artists online. It keeps what it finds, so the next time is quicker. If it takes longer than 90 seconds, Cirque plays the artist's own songs, shuffled, instead.
+- If your server knows no similar artists for someone (for example, Last.fm is not set up in Navidrome, or the artist is obscure), Cirque plays that artist's own songs, shuffled, and says so.
+
+### If something is wrong
+
+- If every radio is only the one artist, check that Last.fm is enabled in your Navidrome settings (LastFM.Enabled), so it can find similar artists.
+- If the radio has very few songs, your library may have little by similar artists.
+
+---
+
+## Internet Radio Stations
+
+Radios plays the internet radio stations saved on your server, live. In Navidrome you add them under `Radios` in the web interface (a name, the stream address and, if you like, the station's website).
+
+### How to use it
+
+1. Add one or more stations in Navidrome's web interface, under `Radios`.
+2. In Cirque, reconnect (or restart Cirque) so it sees them. `Radios` then appears in the navigation.
+3. Open `Radios` and click `Play` on a station, or double-click it. The station playing has an accent border.
+4. `Next` and `Previous` (and the media keys) change station. `Website` opens the station's own site in your browser, when Navidrome has one for it.
+
+### Notes
+
+- `Radios` only appears when your server has at least one station saved. Servers without any don't show an empty page. Cirque checks when it connects; if you delete every station in Navidrome, `Refresh` on the Radios page hides the tab straight away.
+- These are live internet stations, not Artist Radio or Song Radio, which build a queue from your own library.
+- A station plays straight from its own address, not through your server. Your server only keeps the list.
+- Live radio has no length: the player shows `LIVE` instead of a total time, and the seek bar and skip-back/forward are off. The time on the left counts how long you have been listening.
+- Pausing and then playing again reconnects, so you hear the station live rather than from where you paused.
+- Radio always plays through standard Windows output, even when exclusive (bit-perfect) output is on. Stations send MP3 or AAC, which can't be bit-perfect, and have no end to prepare for.
+- Stations whose address is a playlist file (`.pls`, `.m3u` or `.asx`) work too: Cirque reads the first stream address in it. HLS streams (`.m3u8`) play as they are.
+- Radio plays aren't scrobbled or added to Recently played, have no lyrics, and can't be favourited, downloaded or saved in a playlist.
+- If you close Cirque while a station plays, it is in the queue next time; press Play to tune in again.
+
+### If something is wrong
+
+- If `Radios` doesn't appear, check that the station is saved in Navidrome, then reconnect in Settings > Connection.
+- If a station won't play, open its stream address in a browser or VLC. If it doesn't play there, the station has moved or is off the air; update the address in Navidrome.
+- Some stations only allow listeners from certain countries, or need a player that sends special headers. Those may not play in Cirque.
+- Offline Mode turns radio off, since every station needs the internet.
 
 ---
 
@@ -1194,8 +1362,6 @@ Smart Mixes build instant playable mixes from your library rules, and can also s
 
 - If a mix seems empty, confirm the chosen filters actually match content on the current server.
 - If saving the mix as a playlist fails, confirm the server is reachable and the profile credentials are valid.
-
-[Back to Index](#index)
 
 ---
 
@@ -1231,8 +1397,6 @@ Offline and Downloads controls how Cirque Desktop downloads music and how much l
 - If downloads stop because of storage, remove content or increase the storage limit.
 - If completed entries exist without files, run `Retry Missing Files` or `Remove Orphan Entries`.
 
-[Back to Index](#index)
-
 ---
 
 ## Keyboard Shortcuts
@@ -1255,8 +1419,6 @@ Desktop supports keyboard-driven navigation and playback.
 - If a key press does nothing, check whether focus is currently inside a text field.
 - If media keys affect another app, make Cirque the active media app again by interacting with playback once.
 
-[Back to Index](#index)
-
 ---
 
 ## System Tray
@@ -1278,8 +1440,6 @@ Cirque Desktop can remain available from the Windows notification area.
 
 - If you do not see the tray icon, check the Windows hidden-icons area.
 - If minimizing still leaves the app in the taskbar, confirm `Minimize to tray` is enabled.
-
-[Back to Index](#index)
 
 ---
 
@@ -1313,26 +1473,22 @@ Cirque is free to use. No features are locked behind donations. Support is optio
 - If the Stripe page opens, the support link itself is working.
 - If desktop does not show verified support afterward, the hosted verification endpoint or desktop public-key configuration may not yet be set up for that build.
 
-[Back to Index](#index)
-
 ---
 
 ## Release Notes
 
-Release Notes are intentionally separate from Help so this guide stays focused on everyday tasks rather than internal change history.
+Release Notes list what changed in each version, newest first. The `What's new` topic in Help shows the latest versions at a glance.
 
 ### How to use it
 
-1. Open `Settings`.
-2. Click `About & Support`.
-3. Open `Release Notes`.
+1. Open `Help`.
+2. Click `Release Notes` at the top right, or open the `What's new` topic and click `All release notes`.
+3. You can also open them from `Settings > About & Support`.
 
 ### Notes
 
 - Help explains how to use the app.
-- Release Notes explain what changed between versions.
-
-[Back to Index](#index)
+- Release Notes explain what changed between versions, including fixes.
 
 ---
 
@@ -1354,6 +1510,8 @@ Most problems on desktop fall into one of these groups: connection, playback, do
 
 ### Notes
 
+- The Troubleshooter in this Help walks through the most common problems one step at a time.
+- Exclusive output keeps its own log, which you can open from `Settings > Playback > Open output log folder`.
 - Desktop diagnostics now cover more migration, download, help-loading, and infrastructure failures than earlier builds.
 - Artwork problems are often server-side metadata problems rather than Cirque rendering failures.
 - Database migration now checks schema state explicitly instead of silently assuming column changes succeeded.
@@ -1363,9 +1521,12 @@ Most problems on desktop fall into one of these groups: connection, playback, do
 - Connection succeeds but content is missing: refresh the affected page and confirm the content exists in Navidrome itself.
 - Playback stops after one track: confirm the queue contains more than one item and the server can stream the next track through its own web interface.
 - Download retries never progress: confirm the current network policy allows the active Windows connection.
+- The DAC's display stays at one rate: see Exclusive Output - Checks And Logs, and run `Test DAC rate switching`.
+- The output badge does not say Bit-perfect: hover it to see why. The usual reasons are exclusive output being off, a lossy file, a transcoded stream, or a rate the DAC does not take.
+- Seeking is slow on a song that just started: Cirque fetches the part you jumped to straight away, but a server that ignores HTTP range requests makes it wait for the download.
+- Playback paused by itself: the DAC was unplugged, switched off or taken by another app. Plug it back in and press Play.
+- Cirque stops responding: it should not, even during a seek. If it does, close it from Task Manager, then send the exclusive output log from `Settings > Playback > Open output log folder`.
 - The app fails on startup after an update: reopen it once more and then inspect diagnostics if the issue repeats.
-
-[Back to Index](#index)
 
 ---
 
@@ -1392,29 +1553,62 @@ A popular community format for headphone EQ correction presets.
 **Impulse Response (IR)**  
 A captured room, cabinet, or effect response file used by convolution reverb processing.
 
-[Back to Index](#index)
+**Radio (Artist Radio, Song Radio)**  
+A queue of up to 100 songs from your own library, built by your server from an artist or a song plus similar artists it knows of (for Navidrome, from Last.fm).
+
+**Internet radio station (Radios)**  
+A live stream from a radio station on the internet, saved on your server (in Navidrome, under Radios). It has no length and can't be seeked.
+
+**Buffer ahead**  
+How many seconds of music Cirque keeps ready in exclusive mode before you hear them. More helps on a slow network or server.
+
+**Exclusive mode (WASAPI exclusive)**  
+A Windows audio mode where one app owns the output device. Nothing is mixed, resampled or volume-scaled by Windows, so the device receives exactly what the app sends.
+
+**Bit-perfect**  
+The DAC receives the file's own samples unchanged: same rate, same bits, no volume or EQ applied.
+
+**Container (sample layout)**  
+How samples are packed for the device. A 16-bit or 24-bit sample can be padded into a 32-bit container without changing its value. Some USB DACs only switch rate when they get a 32-bit container.
+
+**Gapless**  
+The next song starts on the very next sample, with no silence between tracks.
+
+**STREAMINFO MD5**  
+A fingerprint of the decoded audio stored inside every FLAC file. Cirque compares it with the samples it sent to prove a song played bit-perfect.
+
+**Quality tier**  
+The badge colour: CD (16-bit, up to 48 kHz), 24-bit, Hi-Res (above 48 kHz) or DSD. Lossy files get a plain badge.
+
+**LRC**  
+A lyrics file format with a time stamp on each line, such as `[01:02.50]`, so lyrics can follow the song.
+
+**ReplayGain**  
+Loudness values stored in the file so songs or albums can play at a similar level. Not used by Cirque Desktop yet.
 
 ---
 
 ## What Is Still Planned
 
-Some items remain outside the current desktop parity target or are still planned for future work.
+Some items are still planned, and some are deliberately not planned.
 
 ### Notes
 
-- Lyrics are still planned.
+- ReplayGain (loudness levelling) is planned next: Off, Track or Album, with a preamp. On exclusive output it will stay off by default, because any gain breaks bit-perfect.
+- A spectrum visualiser on Now Playing is planned (on the NAudio and exclusive engines).
+- Podcast bookmarks and listened state are planned.
+- For internet radio, showing the song the station is playing (from the stream's own track titles) and adding or editing stations from Cirque are planned.
 - Track ratings are still planned.
 - Optional external scrobbling such as Last.fm or ListenBrainz is still planned.
-- Desktop playback attribution is already implemented for Navidrome-compatible server builds that support `nd_source`, `nd_origin`, and `nd_playback_mode` for music playback, with podcast playback remaining source-only by design.
+- ALAC files currently play through Windows decoding in exclusive mode (not checked bit for bit). A bit-exact ALAC decoder may follow.
 - Folder browsing is already implemented for supported servers, but recursive whole-tree folder queue actions beyond the current visible level are still planned.
-- Room-measurement capture and measurement-driven room correction are not part of the current desktop parity target.
-- Online AutoEQ repository browsing is not part of the current desktop parity target.
 - Full custom theme editing and theme import/export are still planned.
 - Windows Jump List support is still planned.
-- MSIX installer and update packaging are still planned.
 
-[Back to Index](#index)
+Not planned:
 
-
-
-
+- DAC (hardware) volume control. Leave Cirque at 100% and use your DAC's own volume knob, which keeps playback bit-perfect.
+- ASIO output. WASAPI exclusive already delivers bit-perfect PCM.
+- A Microsoft Store or MSIX build. Cirque ships as one GitHub build.
+- Other login modes (API key or plain password). Cirque uses Subsonic token login.
+- Room-measurement capture and online AutoEQ browsing.
