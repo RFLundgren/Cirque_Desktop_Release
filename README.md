@@ -75,6 +75,8 @@ Important: not every experimental feature is available in every `navidrome-exper
 | [AI Genre / AI Mood / My Tags dashboards](https://github.com/RFLundgren/navidrome_experimental#ai-genre--ai-mood--my-tags-dashboards-experimental) | `develop` only | Library dashboards for AI Tags and My Tags, including desktop-side tag drill-in and paging |
 | [Skip / auto-pass disliked songs](https://github.com/RFLundgren/navidrome_experimental#skip--auto-pass-disliked-songs-experimental) | `develop` only | Dimmed/skipped track indicators in Cirque Desktop and skip-aware detail views where the server exposes them |
 | [Playlist groups](https://github.com/RFLundgren/navidrome_experimental#playlist-groups-experimental) | `develop` only | Library > Playlists as collapsible groups, Move to Group, and a group box when saving playlists. The AI Mood Playlists and AI Daily Mixes plugins (0.4.0 or later) file their playlists in groups |
+| Cirque Connect: Continue on | `develop` only | Sending what's playing to another open Cirque app (Resume from another device works on any Navidrome) |
+| [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases) | Navidrome with plugin task queues and actions (such as `develop`) plus the New Releases plugin | New from your artists on Home and Missing albums on artist pages |
 
 Experimental repositories:
 
@@ -83,6 +85,29 @@ Experimental repositories:
 - AI mood playlists plugin: [RFLundgren/AI-Mood-Playlists-Plugin](https://github.com/RFLundgren/AI-Mood-Playlists-Plugin)
 - AI daily mixes plugin: [RFLundgren/AI_Daily_Mixes_Plugin](https://github.com/RFLundgren/AI_Daily_Mixes_Plugin)
 - Pulse plugin and insight system: [RFLundgren/pulse](https://github.com/RFLundgren/pulse)
+- New Releases plugin: [RFLundgren/navidrome-new-releases](https://github.com/RFLundgren/navidrome-new-releases)
+
+## Cirque Connect: Carry On Listening On Another Device
+
+New in 1.0.43. Start an album on your phone, then pick it up on your PC at the same song and second, or the other way round.
+
+- **Resume from another device:** while Cirque Desktop plays, it saves the queue, the current song and the position to your server. Open Cirque on another device signed in to the same server and user ([Cirque](https://github.com/RFLundgren/Cirque_Release) on your phone or TV, or Cirque Desktop on another PC) and a `Resume from` bar names the other device, the song and the position. Click `Resume` to carry on. This uses the server's standard play queue, so it works on **any Navidrome server**. Opening Cirque Desktop never overwrites the queue another device left.
+- **Continue on:** on a Navidrome Experimental server (`develop`) with the Cirque Connect extension, Now Playing and the player bar have `Continue on`. Pick another device that has Cirque open, and it starts the same queue at the same point while this PC pauses.
+- **Settings:** `Settings > Cirque Connect` turns sync and Continue on off and sets the name your other devices see for this PC (the computer name by default). The Continue on switch only appears when the server supports it.
+- Podcast episodes and internet radio are not synced.
+
+## New Releases: New And Missing Albums From Your Artists
+
+New in 1.0.43. Needs the [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases) on your server, which checks MusicBrainz once a week for every artist in your library.
+
+- **New from your artists** on Home: albums released in the last few weeks and announced ones. Click one to open the artist.
+- **Missing albums** on artist pages: the albums and EPs you don't have. Click one to see it on MusicBrainz.
+- `Settings > New Releases` turns the Home row and the artist rows on or off, and lists artists the plugin skipped because they have no MusicBrainz artist ID in their tags, or one MusicBrainz doesn't know.
+- On servers without the plugin nothing appears, and the plugin's `Releases-Data` playlist is hidden from your playlists.
+
+## Recently Played Grouped By Album
+
+New in 1.0.43. Songs you played in a row from one album fold into one album tile in Recently Played on Home; click it to open the album. Single songs stay as song tiles, `View History` still lists every song, and the history keeps the last 100 plays.
 
 ## Pulse Notes
 
