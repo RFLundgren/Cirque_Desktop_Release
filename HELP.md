@@ -210,6 +210,8 @@ Cirque Desktop does not include advertising or third-party analytics. It connect
 - Diagnostics remain local unless you explicitly export a support bundle.
 - Lyrics your server does not have are looked up on LRCLIB (lrclib.net) when online lookup is on. Only the song's title, artist, album and length are sent; turn it off in `Settings > Display > Lyrics`.
 - Internet radio stations (Radios) play straight from each station's own address, so the station's server sees your IP address while you listen, as with any radio player. Cirque sends it nothing else.
+- Cirque Connect saves your play queue and this PC's device name to your own server so your other devices can resume it, and on a server with Continue On keeps a connection open to your server with a random device ID and that name. Turn it off in `Settings > Cirque Connect`.
+- New Releases cards come from your own server; its plugin contacts MusicBrainz. Cirque only opens a MusicBrainz page in your browser when you click a missing album.
 - Artist Radio, Song Radio and artist biographies come from your own server. Cirque contacts no other service for them (your server may ask Last.fm, depending on its settings).
 - Exclusive output writes a local log (`exclusive-output.log` in `%LOCALAPPDATA%\CirqueDesktop\logs`). It records song ids, formats and device events only, never your password, token or server address details.
 - Donation checkout happens in Stripe-hosted pages in your normal browser, not inside Cirque.
@@ -558,8 +560,9 @@ Home is the main landing screen for shelves, quick actions, recently played, and
 2. Use `Quick Actions` to jump to `Library`, `Search`, `Downloads`, or `Smart Mix Builder`.
 3. Open items directly by clicking their cards.
 4. Drag or click-scroll horizontal shelves with the mouse.
-5. Use `Recently Played` to resume or reopen recent listening.
+5. Use `Recently Played` to resume or reopen recent listening. Songs played in a row from one album show as one album tile; click it to open the album.
 6. Use the `Refresh` button to reload the shelves.
+7. With the New Releases plugin on your server, `New from your artists` lists recent and announced albums by artists in your library. Click one to open the artist.
 
 ### Notes
 
@@ -567,6 +570,8 @@ Home is the main landing screen for shelves, quick actions, recently played, and
 - Mouse wheel input is reserved for vertical page scrolling. Horizontal shelf movement uses click-drag or direct horizontal interactions.
 - Artwork is cached locally for faster shelf loading.
 - The right-hand context panel was removed; item cards now open their actual detail screens directly.
+- Recently Played keeps the last 100 plays on this PC. `View History` lists every song.
+- `New from your artists` and the `Missing albums` row on artist pages come from the New Releases plugin's weekly MusicBrainz check. Click a missing album to see it on MusicBrainz. `Settings > New Releases` turns each one off and lists the artists the plugin skipped (no MusicBrainz artist ID in their tags, or one MusicBrainz doesn't know). On servers without the plugin they never appear.
 
 ### If something is wrong
 
@@ -1009,6 +1014,62 @@ Queue controls let you inspect, reorder, and continue the current listening sess
 
 - If the queue disappears after a crash or forced close, the last persisted save may have been skipped.
 - If shuffle or repeat looks wrong, toggle it off and on once to confirm the visible state matches the playback state.
+
+---
+
+## Resume On Another Device
+
+Cirque Connect lets you carry on listening on another device. Start an album on your phone, then open Cirque Desktop and pick up at the same song and second, or the other way round.
+
+### How to use it
+
+1. Play something in Cirque on one device, for example Cirque on your phone.
+2. Pause it, or just leave it playing.
+3. Open Cirque Desktop (or switch back to it) on a PC signed in to the same server and user.
+4. A bar appears at the top saying `Resume from` and the other device's name, with the song and position.
+5. Click `Resume` to load the whole queue and continue from that point, or `Dismiss` to ignore it.
+
+### Notes
+
+- While Cirque plays, it saves the queue, the current song and the position to your server about every 30 seconds, and whenever you pause, change song or close Cirque.
+- This uses the server's standard play queue, so it works on any Navidrome server.
+- Starting Cirque never overwrites the queue another device left; Cirque saves only after you start playing here.
+- Podcast episodes and internet radio are not synced.
+- `Settings > Cirque Connect` turns sync off and sets the name your other devices see for this PC (the computer name by default).
+
+### If something is wrong
+
+- Both devices must use the same server and the same user.
+- The offer appears only for queues saved in the last 7 days, and not when this PC is already at the same song and position.
+- A dismissed offer comes back only when the other device saves a new queue.
+
+---
+
+## Continue On Another Device
+
+Send what's playing to another of your devices in one click. The other device carries on at the same song and second, and Cirque Desktop pauses.
+
+### How to use it
+
+1. Open Cirque on the device you want to listen on, for example Cirque on your TV or phone. Leave it open.
+2. In Cirque Desktop, click `Continue on` in the player bar, or the arrow button on `Now Playing`.
+3. Pick the device from the menu.
+4. The other device starts the same queue at the same point, and Cirque Desktop pauses.
+
+When another device sends its playback here, Cirque Desktop starts it and shows `Continuing from` and that device's name.
+
+### Notes
+
+- This needs a server with the Cirque Connect extension (Navidrome Experimental). On other servers the button stays hidden, and Resume On Another Device still works.
+- A device is listed while Cirque is open on it. A phone must have Cirque on screen to receive.
+- Podcast episodes and internet radio can't be sent.
+- `Settings > Cirque Connect` turns Continue On off for this PC and sets the name your other devices see.
+
+### If something is wrong
+
+- Both devices must use the same server and the same user.
+- If a device is missing from the menu, open Cirque on it and wait a few seconds.
+- If the other device shows an error, press Play in Cirque Desktop; it has only paused.
 
 ---
 

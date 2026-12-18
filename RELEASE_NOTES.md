@@ -6,6 +6,17 @@ Recent fixes, behavior changes, and release-history notes for Cirque Desktop. Op
 
 Issues that have been fixed in recent builds, newest first. Useful if you experienced a problem in an earlier version and want to confirm it has been addressed.
 
+### 1.0.43
+
+**Cirque Connect: carry on listening on another device**
+While Cirque Desktop plays, it saves the queue, the current song and the position to your server. Open Cirque on your phone or TV (or Cirque Desktop on another PC) and a `Resume from` bar offers to pick up at the same song and second, and the other way round. This works on any Navidrome server. On a Navidrome Experimental server with Cirque Connect, Now Playing and the player bar also have `Continue on`: pick another device that has Cirque open, and it takes over while this PC pauses. `Settings > Cirque Connect` turns it off and sets the name your other devices see for this PC.
+
+**New Releases (with the New Releases server plugin)**
+Home shows `New from your artists`: albums by artists in your library released in the last few weeks, and announced ones. Artist pages show `Missing albums`, the albums and EPs you don't have; click one to see it on MusicBrainz. `Settings > New Releases` turns each row off and lists the artists the plugin skipped because their MusicBrainz ID is missing or unknown. On servers without the plugin nothing appears, and its `Releases-Data` playlist is hidden from your playlists.
+
+**Recently Played groups albums**
+Songs you played in a row from one album now show as a single album tile in Recently Played on Home; click it to open the album. Single songs stay as song tiles, `View History` still lists every song, and the history keeps the last 100 plays.
+
 ### 1.0.42
 
 **Playlist groups (Navidrome Experimental)**

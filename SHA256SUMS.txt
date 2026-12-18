@@ -1,2 +1,2 @@
-6bbc558d2636ca30412437cfbce57b1a9071f21c50bb2e0a5b3bce6a98f73bd4  downloads/Cirque.Desktop.v1.0.42.win-x64.Setup.exe
-f7b723d3b56524369ae1d594f15420c7608c8670c364f3be9f77bc2d1c11e7b6  downloads/Cirque.Desktop.v1.0.42.win-arm64.Setup.exe
+56169e4031ca4ae8161d80b416b6c8c3328db3f11975a036f452ef2f276a7499  downloads/Cirque.Desktop.v1.0.43.win-x64.Setup.exe
+fd0099444763f3ebdb44eb8e352c713365a275ab8c761d0dc38524fd60fcb069  downloads/Cirque.Desktop.v1.0.43.win-arm64.Setup.exe

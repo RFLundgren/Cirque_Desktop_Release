@@ -6,9 +6,9 @@ Cirque Desktop is distributed for testing and evaluation.
 
 ## Current Downloads
 
-- **Windows x64 Setup**: [downloads/Cirque.Desktop.v1.0.42.win-x64.Setup.exe](downloads/Cirque.Desktop.v1.0.42.win-x64.Setup.exe)
-- **Windows ARM64 Setup**: [downloads/Cirque.Desktop.v1.0.42.win-arm64.Setup.exe](downloads/Cirque.Desktop.v1.0.42.win-arm64.Setup.exe)
-- **Version**: `1.0.42`
+- **Windows x64 Setup**: [downloads/Cirque.Desktop.v1.0.43.win-x64.Setup.exe](downloads/Cirque.Desktop.v1.0.43.win-x64.Setup.exe)
+- **Windows ARM64 Setup**: [downloads/Cirque.Desktop.v1.0.43.win-arm64.Setup.exe](downloads/Cirque.Desktop.v1.0.43.win-arm64.Setup.exe)
+- **Version**: `1.0.43`
 - **Build type**: Per-user Windows installer
 - **Primary executable after install**: `Cirque.Desktop.App.exe`
 - **Minimum OS**: Windows 10 version 2004 / build 19041 or later
@@ -40,6 +40,9 @@ Desktop-specific capabilities include:
 - Renders Pulse overview and story recap surfaces when compatible Pulse snapshots are available
 - Includes desktop DSP/audio-profile features such as EQ, dynamics, stereo shaping, and AutoEQ import
 - Plays the internet radio stations saved on your Navidrome server, with Artist Radio and Song Radio, synced lyrics and a fuller mini player
+- Carries on listening across your devices with Cirque Connect: resume the queue another device left, or send what is playing to your phone, TV or another PC
+- Shows new and missing albums from your artists with the [New Releases](https://github.com/RFLundgren/navidrome-new-releases) server plugin
+- Folds songs played in a row from one album into one album tile in Recently Played
 - Sorts playlists into collapsible groups on a Navidrome Experimental server that has playlist groups, with a group box when saving the queue, a Smart Mix or a new playlist
 
 ## Server Compatibility
@@ -119,8 +122,8 @@ Pulse starts collecting from the point it is installed. It does not import histo
 ## Installation
 
 1. Download the installer that matches your PC architecture:
-   - `Cirque.Desktop.v1.0.42.win-x64.Setup.exe` for Intel/AMD Windows PCs
-   - `Cirque.Desktop.v1.0.42.win-arm64.Setup.exe` for ARM64 Windows PCs
+   - `Cirque.Desktop.v1.0.43.win-x64.Setup.exe` for Intel/AMD Windows PCs
+   - `Cirque.Desktop.v1.0.43.win-arm64.Setup.exe` for ARM64 Windows PCs
 2. Run the installer.
 3. Complete the install wizard.
 4. Launch Cirque Desktop and complete connection setup.
