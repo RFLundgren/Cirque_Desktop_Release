@@ -152,7 +152,7 @@ New in 1.0.43. Needs the [New Releases plugin](https://github.com/RFLundgren/nav
 
 ## Live Gigs: Upcoming Gigs By Your Artists
 
-New in 1.0.44. Needs the Live Gigs plugin on your server, which asks [JamBase](https://www.jambase.com) once a day for gigs by the artists in your library. An administrator enters a JamBase API key and the home city on the plugin's page in Navidrome.
+New in 1.0.44. Needs the [Live Gigs plugin](https://github.com/RFLundgren/navidrome-live-gigs) on your server, which asks [JamBase](https://www.jambase.com) once a day for gigs by the artists in your library. An administrator enters a JamBase API key and the home city on the plugin's page in Navidrome.
 
 - **Live Gigs** page: gigs near your home city (50 to 500 km), in one country, across Europe or everywhere, with a filter box. `Tickets` opens the seller's page in your browser.
 - **Home**: gigs near you, or in your country when there are none nearby.
@@ -243,7 +243,7 @@ Important: not every experimental feature is available in every navidrome-experi
 | Cirque Connect | Resume works on any Navidrome; Continue on and remote control need `develop` | Resume where another device left off (standard play queue), and on a server with the `cirqueConnect` OpenSubsonic extension, Continue on sends what's playing to another open Cirque app, and (version 2) any device can control another. |
 | Sound similarity (Sonic Radio and Journey) | Navidrome 0.62+ or navidrome-experimental, plus a sound analysis plugin such as [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI-NV-plugin) v8+ | Sonic Radio, More like this and Journey. The server advertises the `sonicSimilarity` OpenSubsonic extension while the plugin is enabled; Cirque Desktop hides all of it when that is missing. |
 | [New Releases plugin](https://github.com/RFLundgren/navidrome-new-releases) | Navidrome with plugin support, plus the New Releases plugin (v0.2.0 or later for lineup changes) | "New from your artists" on Home, and "Latest" and "Missing albums" on artist pages, from the plugin's weekly MusicBrainz check. Hidden when the plugin is missing. |
-| Live Gigs plugin | Navidrome with plugin support, plus the Live Gigs plugin and a JamBase API key entered in its settings | The Live Gigs page, gigs near you on Home and upcoming gigs on artist pages, from the plugin's daily JamBase check. Hidden when the plugin is missing. |
+| [Live Gigs plugin](https://github.com/RFLundgren/navidrome-live-gigs) | Navidrome with plugin support, plus the Live Gigs plugin and a JamBase API key entered in its settings | The Live Gigs page, gigs near you on Home and upcoming gigs on artist pages, from the plugin's daily JamBase check. Hidden when the plugin is missing. |
 
 Features marked `develop` only have not reached a tagged `stable` checkpoint yet. See [Getting navidrome-experimental](https://github.com/RFLundgren/navidrome_experimental#getting-navidrome-experimental) for what the two tags mean.
 
@@ -256,7 +256,7 @@ Experimental repositories:
 - Pulse plugin and insight system: [RFLundgren/pulse](https://github.com/RFLundgren/pulse)
 - New Releases plugin: [RFLundgren/navidrome-new-releases](https://github.com/RFLundgren/navidrome-new-releases)
 
-The Live Gigs plugin is not on GitHub at the time of this release. Until it is installed on your server, Cirque Desktop keeps Live Gigs hidden.
+Download the Live Gigs plugin from its [releases page](https://github.com/RFLundgren/navidrome-live-gigs/releases). Until it is installed on your server, Cirque Desktop keeps Live Gigs hidden.
 
 ## Screenshots
 
