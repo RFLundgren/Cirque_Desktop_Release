@@ -6,6 +6,50 @@ Recent fixes, behavior changes, and release-history notes for Cirque Desktop. Op
 
 Issues that have been fixed in recent builds, newest first. Useful if you experienced a problem in an earlier version and want to confirm it has been addressed.
 
+### 1.0.44
+
+**Smart playlist editor**
+Make playlists that fill themselves from rules, such as "genre is Jazz, rated above 3, not played in the last 180 days". Click `New Smart Playlist` in `Library > Playlists`, or `Edit Rules` on a smart playlist you own. Rules can match all or any and be put in groups, with a sort order and a limit, and the songs that match show as you change them. The Smart Mix Builder can also hand its choices to the editor with `Make A Smart Playlist...`. Needs a Navidrome Experimental server that supports it; on other servers nothing appears.
+
+**Latest news on artist pages (with the New Releases server plugin)**
+An artist's page now has a `Latest` section with their announced and new releases, and who joined or left the band in the last two years. It comes from the plugin's weekly MusicBrainz check, so it is as complete as MusicBrainz is. Lineup changes need version 0.2.0 or later of the plugin. `Settings > New Releases` turns it off; on servers without the plugin nothing appears.
+
+**Lyrics that light up word by word**
+When a song's lyrics have a time for every word, the current line on Now Playing lights up word by word, like karaoke. The times come from your server's lyrics (Enhanced LRC, TTML or Lyricsfile) or, when it has none, from LRCLIB. This means Cirque now also asks LRCLIB about songs your server already has lyrics for. The online version is used only when its words and length match your song; otherwise you keep your server's lyrics. `Settings > Display > Lyrics` turns the word lighting or all online lookups off.
+
+**Find a song by its words**
+Type a line you remember in `Search`. A `Lyrics` list under the other results shows the songs with a line like it, best match first, and a few wrong words are fine. Needs a Navidrome Experimental server from December 2026 or later; on other servers nothing appears.
+
+**Live Gigs (with the Live Gigs server plugin)**
+See when the artists in your library are playing. The new `Live Gigs` page lists upcoming gigs near your home city, in one country, across Europe or everywhere, with a filter box and a `Tickets` button that opens the seller's page in your browser. Home shows the gigs near you, or in your country when there are none nearby, and artist pages show the artist's next three. `Back` returns to the page you came from. The listings come from JamBase through the plugin on your server, where an administrator enters the JamBase key and home city. `Settings > Live Gigs` turns each part off, sets how many months ahead to show, shows the plugin's status and lists the artists it skipped. On servers without the plugin nothing appears, and its `Gigs-Data` playlist is hidden from your playlists.
+
+**Fixed: Cirque could close when a DAC was disconnected**
+With exclusive output on, unplugging the DAC or switching it off while a song played could close the app. Cirque now pauses on the same song and position and says the DAC was disconnected. Plug it back in and press Play to carry on.
+
+**A clear message when your server can't be reached**
+Playing a song while the server was off left it on `Loading...` with no explanation, as if the app had frozen. With exclusive output on, Cirque now says within a few seconds that it can't reach the server; with standard output the message appears once Windows gives up, about 15 seconds. Press Play to try again when the server is back.
+
+**Use Cirque without a server**
+No Navidrome server? Cirque now opens on `On This PC` by itself and hides the pages that need a server, until you connect one with `Connect A Server`. Removing your only server does the same: Cirque asks first, keeps your downloads, and takes songs it can no longer play out of the queue.
+
+**Play music files on this PC**
+Turn on `Show On This PC` in `Settings > Offline & Downloads` (it is off by default). The new `On This PC` page plays FLAC, MP3, M4A, OGG, Opus, WAV, AIFF and WMA files from folders on your own disks, with or without a server and in Offline Mode. Click `Add Folder...`, then browse by album, by artist or as one song list, with format and cover art; filter, play, shuffle or add them to the queue. They play through the same player and queue as server songs, and with exclusive output on, FLAC and WAV reach your DAC bit-perfect (keep the volume at 100%). Nothing about these files is sent to your server.
+
+**Cirque Connect: control your other devices**
+Use Cirque Desktop as the remote for your phone, TV or another PC. When another device is playing and this PC isn't, a `Playing on` bar appears at the top with `Control`; the player bar's `Devices` button (it was `Continue on`) lists every open device and what it is playing. The control bar shows the song and cover, previous, play or pause, next, a seek bar and, for phones and TVs, volume. Your other devices can control this PC the same way. Needs a Navidrome Experimental server from December 2026 or later; `Settings > Cirque Connect > Remote control` turns it off.
+
+**Chromecast**
+Play your music on a Chromecast, a Google or Nest speaker, an Android TV or a speaker group. Click the cast button on Now Playing or `Cast` in the player bar and pick a speaker. The speaker streams straight from your server and Cirque stays the remote: play, pause, skip, seek, the queue and media keys all control it, and the cast menu has volume, mute and `Stop casting`. When casting stops the song comes back to this PC at the same point, paused. The speaker must be able to reach your server's address (a home network address works; a Tailscale address does not). `Settings > Playback > Chromecast` turns it off.
+
+**Sonic Radio and Journey (with a sound analysis plugin such as AudioMuse-AI)**
+Right-click a song and choose `Sonic Radio` to play songs that sound like it, or `Start Journey Here` and then `End Journey Here` on another song to play a path that moves gradually from one sound to the other. Now Playing has `More like this`, which keeps the current song and fills the rest of the queue with songs that sound like it. `Settings > Sonic Radio & Journey` sets how long Sonic Radio is (25, 50 or 100 songs, or Continuous, which keeps adding songs). A note under the controls shows progress, and says why when nothing could be found. Songs the plugin hasn't analysed yet say so. The same page turns them off; on servers without the plugin nothing appears.
+
+**The album screen highlights the song that's playing**
+On an album's page, the song that's playing now has an accent border and tint, and a note icon in place of its track number. The highlight moves as the queue goes on, so you can always see where you are in the album.
+
+**AI Tags and My Tags cards show counts and colours**
+Each AI Tags and My Tags card now shows how many songs and albums carry that tag, the same numbers as the web page's tag pages, on a Navidrome Experimental server from December 2026 or later (older servers keep the plain label). The cards also have the same colour backgrounds as the Genre cards.
+
 ### 1.0.43
 
 **Cirque Connect: carry on listening on another device**

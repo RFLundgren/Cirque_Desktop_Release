@@ -21,6 +21,10 @@ Cirque Desktop connects to your own Navidrome server and lets you browse, search
 - Downloads are supported for albums, playlists, and tracks.
 - Smart Mixes are supported from Home, Genres, Favorites, and Artist detail.
 - Pulse recaps are supported when the optional Navidrome Pulse plugin is installed.
+- Cirque can play music files from folders on this PC, with or without a server. See Music Files On This PC and Use Cirque Without A Server.
+- Your queue can move between devices, and one device can control another. See Resume On Another Device, Continue On Another Device and Control Another Device.
+- Music can be cast to a Chromecast, a Google or Nest speaker, an Android TV or a speaker group. See Casting To Chromecast.
+- Some features appear only when your server supports them: Sonic Radio And Journey, Live Gigs, Smart Playlists, playlist groups, lyric search, podcasts, folders and tags.
 - Original-quality streaming and downloads: Cirque asks the server for the file itself, not a converted copy.
 - Quality badges such as `FLAC 24/96` on songs, albums, Now Playing, Up Next and the mini player.
 - Exclusive (bit-perfect) output to a USB DAC or other device, with gapless playback, a live bit-perfect check, and an output badge that shows exactly what reaches the device.
@@ -57,11 +61,11 @@ Cirque Desktop needs a reachable Navidrome or compatible Subsonic API server bef
 
 ## First Run Setup
 
-First Run Setup appears when Cirque Desktop has no saved server profile.
+With no server saved, Cirque Desktop opens on `On This PC`, with a `Have a Navidrome server?` card at the top. `Connect A Server` opens `Settings > Connection`. No server? See the next section.
 
 ### How to use it
 
-1. Open Cirque Desktop.
+1. Open Cirque Desktop and click `Connect A Server`.
 2. Choose the connection type.
 3. Enter the server address.
 4. Confirm the port.
@@ -83,6 +87,29 @@ First Run Setup appears when Cirque Desktop has no saved server profile.
 - If test fails, confirm the same address opens in a browser on the same Windows machine.
 - If test succeeds but nothing loads later, re-open the profile and confirm you saved the correct password.
 - If the server changed address, port, or protocol, update those values before saving again.
+
+---
+
+## Use Cirque Without A Server
+
+You don't need a Navidrome server to play the music files on this PC.
+
+### How to use it
+
+1. Open Cirque Desktop. While no server is saved, it opens on `On This PC`. There is nothing to choose.
+2. Click `Add Folder...` and choose the folders your music is in.
+3. Click `Hide` on the `Have a Navidrome server?` card if you don't need it.
+
+### Notes
+
+- The pages that need a server (`Home`, `Search`, `Library` and `Pulse`) and their settings are hidden. `Now Playing`, `Help` and `Settings` stay.
+- To connect a server later, open `Settings > Connection` and save a profile. The hidden pages come back, and your folders stay on `On This PC`.
+- A saved server that is switched off or can't be reached changes nothing: Cirque only works this way when no server is saved.
+- To stop using a server, open `Settings > Connection` and click `Delete` on its profile. Cirque asks first. When it was your only server, Cirque switches to the music on this PC:
+  - Your downloads are kept, under `Library`.
+  - Songs in the queue that aren't downloaded are taken out.
+  - Plays that haven't reached the server yet are kept, and sent if you connect the same server and user again.
+  - To connect it again you need its address, your username and your password.
 
 ---
 
@@ -195,7 +222,7 @@ Display controls the visual look and layout of Cirque Desktop.
 
 ## Privacy And Licenses
 
-Cirque Desktop does not include advertising or third-party analytics. It connects only to the server you configure (and, when you play one, to an internet radio station or the optional lyrics lookup) and stores its working data locally on your Windows device.
+Cirque Desktop does not include advertising or third-party analytics. It connects only to the server you configure (and, when you play one, to an internet radio station, the optional lyrics lookup, or a Chromecast speaker on your own network) and stores its working data locally on your Windows device.
 
 ### How to use it
 
@@ -208,10 +235,12 @@ Cirque Desktop does not include advertising or third-party analytics. It connect
 - Cirque stores connection profiles, queue state, recent searches, download state, audio profile settings, and other app preferences locally.
 - Protected credentials are stored locally for the saved profiles you create.
 - Diagnostics remain local unless you explicitly export a support bundle.
-- Lyrics your server does not have are looked up on LRCLIB (lrclib.net) when online lookup is on. Only the song's title, artist, album and length are sent; turn it off in `Settings > Display > Lyrics`.
+- Songs whose lyrics are missing from your server, or have no word times, are looked up on LRCLIB (lrclib.net) when online lookup is on. Only the song's title, artist, album and length are sent; turn it off in `Settings > Display > Lyrics`.
 - Internet radio stations (Radios) play straight from each station's own address, so the station's server sees your IP address while you listen, as with any radio player. Cirque sends it nothing else.
-- Cirque Connect saves your play queue and this PC's device name to your own server so your other devices can resume it, and on a server with Continue On keeps a connection open to your server with a random device ID and that name. Turn it off in `Settings > Cirque Connect`.
+- Cirque Connect saves your play queue and this PC's device name to your own server so your other devices can resume it, and on a server with Continue On keeps a connection open to your server with a random device ID and that name. With remote control, it also tells your server what this PC is playing (song, artist, album, position) so your other devices can show it; the server keeps that in memory only, and only your own devices see it. Turn it off in `Settings > Cirque Connect`.
+- Casting looks for Chromecast speakers on your local network (mDNS). While you cast, the speaker is given the song's stream address on your server, which includes your server's sign-in token, plus the title, artist, album and cover art, so it can fetch the music itself. Nothing goes to Google beyond what the speaker itself does. Turn it off in `Settings > Playback > Chromecast`.
 - New Releases cards come from your own server; its plugin contacts MusicBrainz. Cirque only opens a MusicBrainz page in your browser when you click a missing album.
+- Live Gigs come from your own server; its plugin contacts JamBase. Cirque only opens a ticket page or jambase.com in your browser when you click a button or the JamBase link.
 - Artist Radio, Song Radio and artist biographies come from your own server. Cirque contacts no other service for them (your server may ask Last.fm, depending on its settings).
 - Exclusive output writes a local log (`exclusive-output.log` in `%LOCALAPPDATA%\CirqueDesktop\logs`). It records song ids, formats and device events only, never your password, token or server address details.
 - Donation checkout happens in Stripe-hosted pages in your normal browser, not inside Cirque.
@@ -563,6 +592,7 @@ Home is the main landing screen for shelves, quick actions, recently played, and
 5. Use `Recently Played` to resume or reopen recent listening. Songs played in a row from one album show as one album tile; click it to open the album.
 6. Use the `Refresh` button to reload the shelves.
 7. With the New Releases plugin on your server, `New from your artists` lists recent and announced albums by artists in your library. Click one to open the artist.
+8. With the Live Gigs plugin on your server, Home shows gigs near you. `All gigs` opens the Live Gigs page.
 
 ### Notes
 
@@ -571,13 +601,43 @@ Home is the main landing screen for shelves, quick actions, recently played, and
 - Artwork is cached locally for faster shelf loading.
 - The right-hand context panel was removed; item cards now open their actual detail screens directly.
 - Recently Played keeps the last 100 plays on this PC. `View History` lists every song.
-- `New from your artists` and the `Missing albums` row on artist pages come from the New Releases plugin's weekly MusicBrainz check. Click a missing album to see it on MusicBrainz. `Settings > New Releases` turns each one off and lists the artists the plugin skipped (no MusicBrainz artist ID in their tags, or one MusicBrainz doesn't know). On servers without the plugin they never appear.
+- `New from your artists`, and `Latest` and `Missing albums` on artist pages, come from the New Releases plugin's weekly MusicBrainz check. `Latest` shows an artist's announced and new releases, and who recently joined or left the band (plugin 0.2.0 or later). `Until` means the last date they were in the band; MusicBrainz doesn't say why. Click an album to see it on MusicBrainz. `Settings > New Releases` turns each one off and lists the artists the plugin skipped (no MusicBrainz artist ID in their tags, or one MusicBrainz doesn't know). On servers without the plugin they never appear.
 
 ### If something is wrong
 
 - If shelves do not load, test the active saved connection in `Settings > Connection`.
 - If items click but nothing opens, refresh Home and confirm the connection is still active.
 - If artwork is missing repeatedly, refresh or clear the artwork cache in Display settings.
+
+---
+
+## Live Gigs
+
+Live Gigs lists upcoming gigs by the artists in your library. It needs the Live Gigs plugin on your server; without it, the page and its settings don't appear.
+
+### How to use it
+
+1. Open `Live Gigs`.
+2. Use `Where` to choose gigs near your home city, one country, Europe or everywhere. Near home, `Within (km)` sets how far. Cirque remembers your choice.
+3. Type in the filter box to find an artist, venue or city.
+4. Click `Tickets` to open the seller's page in your browser. `Details` opens the event on JamBase when there is no ticket page.
+5. Click an artist's name to open the artist. Artist pages show the next three gigs, and `See all` lists the rest.
+6. `Back` returns to the page you came from, or Home if you opened `Live Gigs` from the menu.
+
+### Notes
+
+- Until you choose a place, the page opens on the nearest one with gigs: near home, then your country, then everywhere.
+- Home shows gigs near you, or in your country when there are none nearby. It shows nothing when there are none in your country either.
+- Dates and times are the venue's own.
+- The plugin checks JamBase once a day. An administrator enters the JamBase key, home city and country on the plugin's page in Navidrome.
+- `Settings > Live Gigs` has `How far ahead`: the next 1 to 6 months, or everything the server has. It applies to the page, Home and artist pages on this PC. If the plugin's `Months Ahead` in Navidrome is set lower, that limit wins.
+- `Settings > Live Gigs` turns off the page, the Home row or the artist page gigs, and shows how many of the month's JamBase lookups are used.
+
+### If something is wrong
+
+- If an artist on tour isn't listed, check `Settings > Live Gigs`. It lists artists with no MusicBrainz ID in their tags, and artists JamBase doesn't know.
+- If a message says the key wasn't accepted, an administrator needs to check the JamBase key in the plugin's settings.
+- If `Near` isn't offered, the home city or country isn't set in the plugin, or JamBase doesn't know the city.
 
 ---
 
@@ -707,6 +767,7 @@ AI Tags and My Tags are optional library sections backed by newer Navidrome buil
 - Large tagged-song results are paged so the desktop app does not try to render every matching song at once.
 - If the server does not provide a true total for a paged section, Cirque shows a conservative range such as Showing 1-24 of 24+ albums rather than inventing an exact total.
 - Tagged-song rows support the same play, favorite, and add-to-playlist actions used in the main Songs section.
+- Each tag card shows how many songs carry the tag and how many albums (an album counts when at least half its songs have it), the same numbers as the web page's AI Tags and My Tags pages. The counts need a Navidrome Experimental server from December 2026 or later; older servers show the plain `AI genre tag` or `My tag` label. Cards are coloured like the Genre cards.
 
 ### If something is wrong
 
@@ -844,6 +905,40 @@ Library Downloads shows everything saved locally for offline listening.
 
 ---
 
+## Music Files On This PC
+
+`On This PC` plays music files stored on this computer's own disks, not just songs from your server. It works with no server at all and in Offline Mode.
+
+### How to use it
+
+1. Open `Settings > Offline & Downloads` and tick `Show On This PC`. It is off until you turn it on.
+2. Click `On This PC` in the navigation.
+3. Click `Add Folder...` and choose one or more folders with music in them (subfolders are included).
+4. Cirque reads the files' tags. Choose `Albums`, `Artists` or `Songs` to browse them: an artist opens to their albums, an album opens to its songs, and `Back` goes back a step. Cirque remembers the choice.
+5. Type in the filter box to narrow down what the page shows. To find a song by title or file name, choose `Songs` first.
+6. Double-click a song, or press its play button, to play it. The queue becomes the songs the list shows, so Next carries on down the list. `Play All` and `Shuffle` play everything the page shows; `+` adds a song, album or artist to the end of the queue.
+7. Click `Rescan` after adding or changing files. The folder button opens the file in File Explorer.
+
+### Notes
+
+- Cirque plays FLAC, MP3, M4A (AAC and ALAC), OGG, Opus, WAV, AIFF and WMA files.
+- The songs play through the same player, queue, Audio Profiles and Now Playing as server songs.
+- Bit-perfect: with exclusive output on (`Settings > Playback`), FLAC and WAV files go to your DAC untouched, exactly like downloads. Keep the volume at 100% for bit-perfect playback.
+- Tags, length and format come from Windows' own readers; FLAC sample rate and bit depth are read from the file itself. Cover art comes from a `cover.jpg` or `folder.jpg` in the album folder, or from the picture inside the file.
+- Albums are grouped by album name and album artist. Files without an album artist tag are grouped by album name and folder, and an album with several artists is listed under `Various Artists`.
+- The list is remembered, so it appears straight away next time; a rescan only reads new or changed files.
+- These files stay on this PC: nothing about them is sent to your server. They are not scrobbled, can't be favourites, aren't part of Cirque Connect's saved queue, and Sonic Radio, Song Radio and casting don't work on them.
+- Unticking `Show On This PC` only hides the page. Your folders are still there when you turn it back on.
+- The `✕` on a folder removes it from Cirque's list only. The folder and its files stay on the disk.
+
+### If something is wrong
+
+- If a song shows the file name and `Unknown artist`, the file has no tags (or Windows can't read tags for that type). Tag it in a tag editor, then click `Rescan`.
+- If a song says the file is no longer on this PC, it was moved or deleted since the last scan. Click `Rescan`.
+- If a folder is missing songs, check their file types are in the list above.
+
+---
+
 ## Search
 
 Search finds artists, albums, and songs across the current server library.
@@ -854,11 +949,13 @@ Search finds artists, albums, and songs across the current server library.
 2. Enter a search term.
 3. Review grouped results for artists, albums, and songs.
 4. Click a result to open it or start playback, depending on the item type and action.
+5. To find a song by its words, type a line you remember. The `Lyrics` list at the bottom shows the songs with a line like it, best match first. A few wrong words are fine.
 
 ### Notes
 
 - Search results use a clear information hierarchy: artwork, main title, secondary metadata, and cleaner spacing.
 - Search uses the active connection profile and current server library.
+- The `Lyrics` list needs a Navidrome Experimental server from December 2026 or later. It covers lyrics in your music files and in lyrics files next to them, not lyrics Cirque found online.
 - Opening an album or artist from the results and then pressing Back brings you back to the same results, with your search still in the box. Back works the same way from the Library, and from one page to the page you opened it from.
 
 ### If something is wrong
@@ -892,6 +989,7 @@ Album detail is the main launch point for album playback, downloads, favorites, 
 - Album playback now queues the full album instead of playing only the first track.
 - Favorite state is shown on the album page if the album is already starred.
 - Clicking the album itself opens album detail directly; the old side panel workflow was removed.
+- The song that is playing is highlighted in the track list: an accent border and tint, and a note icon in place of its track number. The highlight follows the queue as songs change, so you can see where you are in the album at a glance.
 
 ### If something is wrong
 
@@ -918,6 +1016,7 @@ The mini-player is the persistent compact playback bar.
 - Resume behavior was fixed so the Home resume action and mini-player transport use the actual playback state correctly.
 - The mini-player stays available while you move between screens.
 - The `Lyrics` button on the right opens Now Playing with the lyrics showing. It hides when lyrics are off in Settings > Display.
+- The `Cast` button sends what's playing to a Chromecast or Google speaker and shows the speaker's name while casting. It hides when casting is off in Settings > Playback. See Casting To Chromecast.
 
 ### If something is wrong
 
@@ -946,6 +1045,7 @@ Playing is the full-screen playback surface for transport, queue context, and ac
 - Click anywhere on the seek bar to jump there, or drag the dot. Cirque seeks once, when you release the mouse, and ignores position updates while you hold it.
 - The Playing screen is the main place to review the active queue position and playback state.
 - Crossfade and SMTC behavior are described separately in the playback sections below.
+- The cast icon left of the heart sends what's playing to a Chromecast or Google speaker. While casting it turns the accent colour and shows the speaker's name. See Casting To Chromecast.
 
 ### If something is wrong
 
@@ -956,7 +1056,7 @@ Playing is the full-screen playback surface for transport, queue context, and ac
 
 ## Lyrics
 
-Now Playing has a Lyrics tab next to Up Next. Timed lyrics follow the song line by line, and clicking a line jumps there.
+Now Playing has a Lyrics tab next to Up Next. Timed lyrics follow the song line by line, and clicking a line jumps there. When the lyrics have a time for every word, the current line lights up word by word, like karaoke.
 
 ### How to use it
 
@@ -969,11 +1069,14 @@ Now Playing has a Lyrics tab next to Up Next. Timed lyrics follow the song line 
 ### Notes
 
 - Cirque looks on your server first: the OpenSubsonic `getLyricsBySongId` call (timed lyrics from LRC files or embedded tags), then the older `getLyrics`. It only reads; it never changes the server or your files.
-- When your server has none and `Look up lyrics online when my server has none` is on, Cirque asks LRCLIB (lrclib.net), a free lyrics database. It sends only the song's title, artist, album and length.
+- When your server has none, or its lyrics have no word times, and `Look up lyrics online` is on, Cirque asks LRCLIB (lrclib.net), a free lyrics database. It sends only the song's title, artist, album and length.
+- Your server's lyrics show straight away. If LRCLIB has a version with word times whose words and length match, it replaces them a moment later, and the note under the lyrics changes to LRCLIB. If nothing matches, Cirque asks again after a month.
+- Many songs have no word times anywhere. They follow the song line by line, as before.
 - Results, including "none found", are kept on this PC in `%LOCALAPPDATA%\CirqueDesktop\lyrics-cache`, so each song is looked up once. "None found" is checked again after a week.
 - The note under the lyrics says where they came from, and "(not timed)" for plain lyrics, which do not follow the song.
 - Instrumental songs say so. Podcasts have no lyrics.
 - Whether the Lyrics tab was open is remembered.
+- Turn off `Light up the lyrics word by word` in `Settings > Display > Lyrics` to highlight whole lines only. Songs that already have lyrics are then not looked up online.
 - Turn lyrics off, or online lookup off, in `Settings > Display > Lyrics`. With lyrics off, the tab disappears and nothing is looked up.
 
 ### If something is wrong
@@ -1052,8 +1155,8 @@ Send what's playing to another of your devices in one click. The other device ca
 ### How to use it
 
 1. Open Cirque on the device you want to listen on, for example Cirque on your TV or phone. Leave it open.
-2. In Cirque Desktop, click `Continue on` in the player bar, or the arrow button on `Now Playing`.
-3. Pick the device from the menu.
+2. In Cirque Desktop, click `Devices` in the player bar, or the arrow button on `Now Playing`.
+3. Pick the device from the menu (on a server with remote control, point at the device and choose `Continue on this device`).
 4. The other device starts the same queue at the same point, and Cirque Desktop pauses.
 
 When another device sends its playback here, Cirque Desktop starts it and shows `Continuing from` and that device's name.
@@ -1070,6 +1173,33 @@ When another device sends its playback here, Cirque Desktop starts it and shows 
 - Both devices must use the same server and the same user.
 - If a device is missing from the menu, open Cirque on it and wait a few seconds.
 - If the other device shows an error, press Play in Cirque Desktop; it has only paused.
+
+---
+
+## Control Another Device
+
+Use Cirque Desktop as the remote for your phone, TV or another PC: see what it is playing, and play, pause, skip, seek and change its volume from here. Your other devices can control this PC the same way.
+
+### How to use it
+
+1. Open Cirque on the other device and play something.
+2. If nothing is playing on this PC, a bar at the top says `Playing on` and the device's name, with the song. Click `Control`.
+3. Or click `Devices` in the player bar (or the arrow button on `Now Playing`), point at the device, and choose `Control`. The menu shows what each device is playing.
+4. A control bar appears at the top of every page: the song and cover, previous, play or pause, next, a seek bar, and a volume slider for phones and TVs.
+5. Click the `X` on the bar to stop controlling the device. It keeps playing.
+
+### Notes
+
+- This needs a Navidrome Experimental server with Cirque Connect remote control (December 2026 or later). On other servers nothing appears.
+- Cirque Desktop's own volume is set by Windows (and by your DAC with exclusive output), so other devices can't change it here; they get every other control.
+- A phone or TV can be controlled while Cirque is open on it, while it plays music in the background, and for 10 minutes after it stops.
+- `Settings > Cirque Connect > Remote control` turns this off: this PC then neither controls nor can be controlled. Continue On must be on.
+
+### If something is wrong
+
+- Both devices must use the same server and the same user.
+- If a device is missing from the menu, open Cirque on it and wait a few seconds.
+- If the bar says the device is no longer online, open Cirque on it again.
 
 ---
 
@@ -1148,7 +1278,7 @@ In exclusive mode, Cirque plays albums without gaps, survives network drops, and
 1. Play an album or a queue with exclusive output on.
 2. Near the end of each song, Cirque preloads the next one. When both use the same device format, the next song starts on the very next sample.
 3. Seek by clicking the seek bar or dragging the dot. Cirque fetches the part you jumped to straight away.
-4. If you unplug the DAC or another app takes it, Cirque pauses on the same song and position. Plug it back in and press Play.
+4. If you unplug the DAC, switch it off, or another app takes it, Cirque pauses on the same song and position. Plug it back in and press Play.
 
 ### Notes
 
@@ -1363,6 +1493,57 @@ Radio plays up to 100 songs from your own library: the artist's, mixed with song
 
 ---
 
+## Sonic Radio And Journey
+
+On a server with a sound analysis plugin such as AudioMuse-AI, Sonic Radio plays songs that sound like a song, and a Journey plays a path of songs that moves gradually from one song's sound to another's. Song Radio goes by similar artists; these go by the sound itself.
+
+### How to use it
+
+1. Right-click a song (in Search, the Library, an album or a playlist) and choose `Sonic Radio`. That song plays first, then up to 50 songs that sound like it (`Settings > Sonic Radio & Journey` sets 25, 50, 100 or Continuous).
+2. On Now Playing, click `More like this`. The current song keeps playing and the rest of the queue is replaced with songs that sound like it.
+3. For a Journey, right-click a song and choose `Start Journey Here`. Then right-click another song, anywhere in Cirque, and choose `End Journey Here`. Cirque plays the first song, a path of songs between them, and the second song last.
+4. To give up on a Journey before choosing its end, right-click any song and choose `Cancel Journey`.
+
+### Notes
+
+- These only appear when your server offers sound similarity (the OpenSubsonic `sonicSimilarity` extension), which Navidrome does while a sound analysis plugin is enabled. `Settings > Sonic Radio & Journey` turns them off on this PC.
+- Continuous Sonic Radio keeps going: when three or fewer songs are left, Cirque adds up to 25 more that sound like the last one. It stops when you play something else. A Journey is always about 25 songs.
+- The plugin has to analyse each song first. Until it has, that song has no matches and Cirque says so. While your server is still analysing your library, results get better as it goes.
+- They need your server, so they are hidden in Offline Mode.
+
+### If something is wrong
+
+- If `Sonic Radio` is missing, check `Settings > Sonic Radio & Journey`. If that page is missing too, your server has no sound analysis plugin enabled (or an old version of it); after enabling it, reconnect or restart Cirque.
+- "No sound matches for this song yet" means the plugin hasn't analysed that song. Try another, or wait for the analysis to get further.
+
+---
+
+## Casting To Chromecast
+
+Play your music on a Chromecast, a Google or Nest speaker, an Android TV or a speaker group. The speaker streams straight from your server, and Cirque Desktop stays the remote.
+
+### How to use it
+
+1. Start a song, then click the cast button on Now Playing (left of the heart) or `Cast` in the player bar.
+2. Pick a speaker from the list. Each time the menu opens, Cirque looks for speakers on your network for a few seconds.
+3. The song carries on on the speaker from the same point, and this PC goes quiet. Play, pause, skip, seek, the queue, Sonic Radio and Windows media keys all control the speaker.
+4. Open the cast menu again to change the speaker's volume, mute it or `Stop casting`. When casting stops, the song comes back to this PC at the same point, paused.
+
+### Notes
+
+- The speaker fetches the music from your server itself, so it must be able to reach the server address Cirque uses. A home network address (such as 192.168.x.x) works; a Tailscale or other VPN address does not.
+- Downloaded songs are streamed from the server while casting. Formats the speaker can't play (WMA, ALAC, DSD, or anything above 96 kHz) are sent as MP3 320.
+- Casting needs your server, so it is not available in Offline Mode. Audio Profiles, exclusive output and crossfade apply only to this PC.
+- `Settings > Playback > Chromecast` turns casting off and hides the buttons.
+
+### If something is wrong
+
+- If no speakers show up, check that this PC and the speaker are on the same network, and that Windows Firewall allows Cirque on private networks. Then open the cast menu again.
+- If the speaker connects but stays silent or shows an error, it probably can't reach your server address. Use the server's home network address in Cirque's connection settings.
+- If casting drops, the song comes back to this PC paused. Press play to carry on here, or cast again.
+
+---
+
 ## Internet Radio Stations
 
 Radios plays the internet radio stations saved on your server, live. In Navidrome you add them under `Radios` in the web interface (a name, the stream address and, if you like, the station's website).
@@ -1423,6 +1604,35 @@ Smart Mixes build instant playable mixes from your library rules, and can also s
 
 - If a mix seems empty, confirm the chosen filters actually match content on the current server.
 - If saving the mix as a playlist fails, confirm the server is reachable and the profile credentials are valid.
+
+---
+
+## Smart Playlists
+
+A smart playlist fills itself from rules and stays up to date as your library, ratings and plays change. A Smart Mix is a one-off list; a smart playlist keeps going. The editor appears on Navidrome Experimental servers that support it.
+
+### How to use it
+
+1. Open `Library > Playlists` and click `New Smart Playlist`. To change an existing one, open it and click `Edit Rules`, or right-click it in Library and choose `Edit Rules...`.
+2. Give it a name. A description, a group and `Share with other users of the server` are optional.
+3. Add rules with `+ Add Rule`: pick a field (such as Genre, Year, Rating, Last played or Playlist), a condition and a value.
+4. Choose whether a song must match `all` or `any` of the rules. `+ Add Group` adds a set of rules with its own `all` or `any`.
+5. Choose the sort order and, if you like, a limit in songs or as a percentage of the matches.
+6. Check the `Preview` on the right, then click `Save`.
+
+To start from a mix, open the Smart Mix Builder, choose genres, artists or the other options, and click `Make A Smart Playlist...`.
+
+### Notes
+
+- `Edit As Text` shows the same rules as an `.nsp` file. Rules this editor has no controls for are kept as they are and can be changed there.
+- You can only edit smart playlists you own, unless you are an administrator of the server.
+- A playlist that comes from an `.nsp` file on the server shows a warning, because the next library scan puts the file's rules back. Turn off Auto-import for it on Navidrome's web page to keep your changes.
+- Navidrome refreshes a smart playlist when you open it.
+
+### If something is wrong
+
+- If `New Smart Playlist` or `Edit Rules` is missing, the server doesn't support the editor, or the playlist is not a smart playlist you may change.
+- If the preview shows no songs, try `any` instead of `all`, or remove one rule at a time.
 
 ---
 
@@ -1585,6 +1795,7 @@ Most problems on desktop fall into one of these groups: connection, playback, do
 - The DAC's display stays at one rate: see Exclusive Output - Checks And Logs, and run `Test DAC rate switching`.
 - The output badge does not say Bit-perfect: hover it to see why. The usual reasons are exclusive output being off, a lossy file, a transcoded stream, or a rate the DAC does not take.
 - Seeking is slow on a song that just started: Cirque fetches the part you jumped to straight away, but a server that ignores HTTP range requests makes it wait for the download.
+- Playing stays on `Loading...` or says the server can't be reached: check the server is on and that its address opens in a browser on this PC, then press Play. With standard output the message can take about 15 seconds.
 - Playback paused by itself: the DAC was unplugged, switched off or taken by another app. Plug it back in and press Play.
 - Cirque stops responding: it should not, even during a seek. If it does, close it from Task Manager, then send the exclusive output log from `Settings > Playback > Open output log folder`.
 - The app fails on startup after an update: reopen it once more and then inspect diagnostics if the issue repeats.
